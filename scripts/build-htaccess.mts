@@ -48,6 +48,12 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
+  # One address for the site: www.kcu.ac.ug -> https://kcu.ac.ug (same path), so search engines see one copy.
+  # /.well-known is left alone so AutoSSL can still renew the www certificate.
+  RewriteCond %{REQUEST_URI} !^/\\.well-known/
+  RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+
   # Always use HTTPS (but let AutoSSL reach /.well-known over plain HTTP).
   RewriteCond %{REQUEST_URI} !^/\\.well-known/
   RewriteCond %{HTTPS} !=on
