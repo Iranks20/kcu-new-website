@@ -1,0 +1,146 @@
+{
+  "outcomeStats": [
+    {
+      "value": "4,000+",
+      "label": "Graduates since the University opened"
+    },
+    {
+      "value": "6",
+      "label": "Graduation ceremonies held"
+    },
+    {
+      "value": "87%",
+      "label": "In work or further study within a year*"
+    },
+    {
+      "value": "100%",
+      "label": "Health students placed in hospitals during training*"
+    }
+  ],
+  "outcomesNote": "*Indicative figures from graduate feedback. Final results of the 2026 graduate tracer study will be published here.",
+  "destinations": [
+    {
+      "school": "Medicine, Health & Life Sciences",
+      "roles": [
+        "Medical intern, referral hospitals",
+        "Registered nurse",
+        "Clinical officer, health centres",
+        "Laboratory technologist"
+      ]
+    },
+    {
+      "school": "Law & Management Sciences",
+      "roles": [
+        "Law Development Centre (Bar Course)",
+        "Legal officer",
+        "Business & finance analyst",
+        "Entrepreneur"
+      ]
+    },
+    {
+      "school": "Science, Computing & Engineering",
+      "roles": [
+        "Digital forensics analyst",
+        "Cyber security officer",
+        "Geoscience technician, oil & gas",
+        "Software & web developer"
+      ]
+    }
+  ],
+  "recognition": [
+    {
+      "name": "Government of Uganda",
+      "text": "University Charter, July 2025",
+      "short": "Chartered"
+    },
+    {
+      "name": "National Council for Higher Education",
+      "text": "Programme accreditation",
+      "short": "NCHE"
+    },
+    {
+      "name": "ECFMG pathways",
+      "text": "Recognition of the MBChB for international routes",
+      "short": "ECFMG"
+    },
+    {
+      "name": "Uganda Medical & Dental Practitioners Council",
+      "text": "Registration route for medical graduates",
+      "short": "UMDPC"
+    },
+    {
+      "name": "Uganda Nurses & Midwives Council",
+      "text": "Registration route for nursing graduates",
+      "short": "UNMC"
+    },
+    {
+      "name": "Higher Education Students' Financing Board",
+      "text": "Student loan partner",
+      "short": "HESFB"
+    }
+  ],
+  "pressContact": {
+    "name": "Ms. Betty Uwiringiyimana",
+    "role": "Public Relations Manager",
+    "image": "/media/university-management-betty-uwiringiyimana-pro.webp",
+    "email": "pr@kcu.ac.ug"
+  },
+  "factSheet": [
+    {
+      "label": "Founded",
+      "value": "2011 (provisional licence), chartered July 2025"
+    },
+    {
+      "label": "Location",
+      "value": "Bunga Hill, Ggaba Road, Kampala, Uganda"
+    },
+    {
+      "label": "Vice Chancellor",
+      "value": "Dr. Charity Basaza Mulenga"
+    },
+    {
+      "label": "Schools",
+      "value": "Medicine, Health & Life Sciences · Law & Management Sciences · Science, Computing & Engineering"
+    },
+    {
+      "label": "Students",
+      "value": "2,000+ from across Africa"
+    },
+    {
+      "label": "Graduates",
+      "value": "4,000+"
+    },
+    {
+      "label": "Motto",
+      "value": "Ignite the Future"
+    }
+  ],
+  "brandAssets": [
+    {
+      "label": "KCU logo, full colour (PNG)",
+      "href": "/brand/kcu-logo.png"
+    },
+    {
+      "label": "KCU logo, white (PNG)",
+      "href": "/brand/kcu-logo-light.png"
+    }
+  ],
+  "brandColours": [
+    {
+      "name": "KCU Green",
+      "hex": "#0b6232"
+    },
+    {
+      "name": "Deep Green",
+      "hex": "#06371c"
+    },
+    {
+      "name": "KCU Gold",
+      "hex": "#ffc66b"
+    },
+    {
+      "name": "Ink",
+      "hex": "#0f1a15"
+    }
+  ]
+}

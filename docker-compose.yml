@@ -1,0 +1,25 @@
+# Local Postgres for the Payload CMS. Start it with: docker compose up -d
+# The password comes from POSTGRES_PASSWORD in .env (see .env.example).
+name: kcu-website
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: kcu-website-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kcu
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: kcu_website
+    ports:
+      - "5443:5432"
+    volumes:
+      - kcu-website-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kcu -d kcu_website"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  kcu-website-pgdata:

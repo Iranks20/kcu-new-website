@@ -1,0 +1,1093 @@
+{
+  "programmes": [
+    {
+      "slug": "bachelor-of-medicine-and-bachelor-of-surgery",
+      "code": "01",
+      "title": "Bachelor of Medicine and Bachelor of Surgery",
+      "level": "degree",
+      "school": "medicine-health-life-sciences",
+      "duration": "5 Years",
+      "fees": {
+        "local": "$3,000",
+        "international": "$3,000",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A five-year professional medical degree combining biomedical sciences, clinical rotations and community health. Students train in KCU's anatomy and clinical skills laboratories and complete supervised rotations at partner referral hospitals. The programme is recognised through ECFMG pathways, opening international routes for graduates.",
+      "careers": [
+        "Medical officer",
+        "Surgeon (after specialisation)",
+        "Public health practitioner",
+        "Clinical researcher",
+        "Health policy advisor"
+      ],
+      "subjects": [
+        "UACE principal passes in Biology and Chemistry, plus a principal or subsidiary pass in Physics or Mathematics.",
+        "UCE passes in English, Mathematics, Biology, Chemistry and Physics."
+      ],
+      "structure": [
+        {
+          "stage": "Year 1",
+          "text": "Anatomy, physiology and biochemistry, with an introduction to clinical skills and professionalism."
+        },
+        {
+          "stage": "Year 2",
+          "text": "Pathology, microbiology, pharmacology and community health, linking the basic sciences to disease."
+        },
+        {
+          "stage": "Year 3",
+          "text": "Introduction to clinical medicine: history taking, examination and junior hospital rotations."
+        },
+        {
+          "stage": "Years 4–5",
+          "text": "Senior clerkships in internal medicine, surgery, paediatrics, obstetrics and gynaecology, psychiatry and community medicine at partner referral hospitals."
+        }
+      ],
+      "registration": "Graduates complete a one-year internship and register with the Uganda Medical and Dental Practitioners Council (UMDPC)."
+    },
+    {
+      "slug": "bachelor-of-nursing-science-direct",
+      "code": "02",
+      "title": "Bachelor of Nursing Science - Direct",
+      "level": "degree",
+      "school": "medicine-health-life-sciences",
+      "duration": "4 Years",
+      "fees": {
+        "local": "UGX 2,425,000",
+        "international": "$800",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A four-year degree for school leavers that builds strong foundations in nursing science, patient care, community health and leadership, with extensive clinical placements.",
+      "careers": [
+        "Registered nurse",
+        "Nurse educator",
+        "Community health nurse",
+        "Nursing manager"
+      ],
+      "subjects": [
+        "UACE principal passes in Biology and Chemistry.",
+        "UCE passes in English, Mathematics, Biology, Chemistry and Physics."
+      ],
+      "structure": [
+        {
+          "stage": "Year 1",
+          "text": "Foundations of nursing, anatomy, physiology and communication in care."
+        },
+        {
+          "stage": "Year 2",
+          "text": "Medical and surgical nursing, pharmacology and supervised ward placements."
+        },
+        {
+          "stage": "Year 3",
+          "text": "Maternal and child health, mental health nursing and community placements."
+        },
+        {
+          "stage": "Year 4",
+          "text": "Leadership, health-service management, a research project and extended clinical practice."
+        }
+      ],
+      "registration": "Graduates register with the Uganda Nurses and Midwives Council (UNMC)."
+    },
+    {
+      "slug": "bachelor-of-nursing-science-completion",
+      "code": "03",
+      "title": "Bachelor of Nursing Science - Completion",
+      "level": "degree",
+      "school": "medicine-health-life-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 2,425,000",
+        "international": "$800",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A three-year completion pathway for diploma-holding nurses who want to upgrade to a degree, deepening clinical expertise, research skills and health-service leadership.",
+      "careers": [
+        "Senior nursing officer",
+        "Nurse educator",
+        "Clinical nurse specialist",
+        "Health services manager"
+      ],
+      "subjects": [
+        "A Diploma in Nursing or Midwifery from a recognised institution.",
+        "Current registration with the Uganda Nurses and Midwives Council."
+      ],
+      "registration": "Graduates upgrade their registration with the Uganda Nurses and Midwives Council (UNMC)."
+    },
+    {
+      "slug": "diploma-in-clinical-medicine-and-community-health",
+      "code": "04",
+      "title": "Diploma in Clinical Medicine and Community Health",
+      "level": "diploma",
+      "school": "medicine-health-life-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 1,870,000",
+        "international": "$515",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A practical three-year diploma preparing clinical officers to diagnose and manage common conditions and to lead community health programmes, especially in underserved areas.",
+      "careers": [
+        "Clinical officer",
+        "Community health officer",
+        "Health centre in-charge",
+        "NGO health programme officer"
+      ],
+      "subjects": [
+        "UCE passes in Biology, Chemistry and Physics or Mathematics, plus English.",
+        "UACE with at least one principal pass in Biology or Chemistry."
+      ],
+      "registration": "Graduates register with the Allied Health Professionals Council (AHPC)."
+    },
+    {
+      "slug": "diploma-in-medical-laboratory-technology",
+      "code": "05",
+      "title": "Diploma in Medical Laboratory Technology",
+      "level": "diploma",
+      "school": "medicine-health-life-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 1,300,000",
+        "international": "$370",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "Students learn to collect, process and analyse medical specimens, supporting accurate diagnosis and disease surveillance in hospitals, laboratories and research centres.",
+      "careers": [
+        "Medical laboratory technologist",
+        "Research laboratory assistant",
+        "Blood transfusion technician",
+        "Quality control officer"
+      ],
+      "subjects": [
+        "UCE passes in Biology, Chemistry and Physics or Mathematics, plus English.",
+        "UACE with at least one principal pass in Biology or Chemistry."
+      ],
+      "registration": "Graduates register with the Allied Health Professionals Council (AHPC)."
+    },
+    {
+      "slug": "higher-education-certificate-biological-sciences",
+      "code": "06",
+      "title": "Higher Education Certificate - Biological Sciences",
+      "level": "hec",
+      "school": "medicine-health-life-sciences",
+      "duration": "1 Year",
+      "fees": {
+        "local": "UGX 782,595",
+        "international": "$250",
+        "per": "semester"
+      },
+      "modes": [
+        "Day"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A one-year bridging programme for applicants who do not yet meet direct-entry requirements, including holders of foreign qualifications. Successful students progress into related KCU degree and diploma programmes.",
+      "careers": [
+        "Progression to a KCU degree or diploma"
+      ]
+    },
+    {
+      "slug": "higher-education-certificate-physical-sciences",
+      "code": "07",
+      "title": "Higher Education Certificate - Physical Sciences",
+      "level": "hec",
+      "school": "medicine-health-life-sciences",
+      "duration": "1 Year",
+      "fees": {
+        "local": "UGX 782,595",
+        "international": "$250",
+        "per": "semester"
+      },
+      "modes": [
+        "Day"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A one-year bridging programme for applicants who do not yet meet direct-entry requirements, including holders of foreign qualifications. Successful students progress into related KCU degree and diploma programmes.",
+      "careers": [
+        "Progression to a KCU degree or diploma"
+      ]
+    },
+    {
+      "slug": "bachelor-of-laws",
+      "code": "08",
+      "title": "Bachelor of Laws",
+      "level": "degree",
+      "school": "law-management-sciences",
+      "duration": "4 Years",
+      "fees": {
+        "local": "UGX 2,025,000",
+        "international": "$650",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A four-year LLB that develops sound legal knowledge, research and advocacy skills. Students practise in the Moot Court Room, compete in regional moot and debate competitions, and engage with partners such as the Praxis Conflict Centre.",
+      "careers": [
+        "Advocate (after Law Development Centre)",
+        "Legal officer",
+        "Corporate counsel",
+        "Human rights officer",
+        "Policy analyst"
+      ]
+    },
+    {
+      "slug": "bachelor-of-business-administration",
+      "code": "09",
+      "title": "Bachelor of Business Administration",
+      "level": "degree",
+      "school": "law-management-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 1,468,000",
+        "international": "$500",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A three-year degree covering management, accounting and finance, marketing, and banking and insurance, with practical case studies and an internship that connects students to industry.",
+      "careers": [
+        "Business manager",
+        "Accountant",
+        "Marketing officer",
+        "Bank officer",
+        "Entrepreneur"
+      ]
+    },
+    {
+      "slug": "bachelor-of-oil-and-gas-management",
+      "code": "10",
+      "title": "Bachelor of Oil and Gas Management",
+      "level": "degree",
+      "school": "law-management-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 1,127,500",
+        "international": "$400",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "Prepares managers for Uganda's growing energy sector, covering petroleum economics, project management, regulation, local content and sustainability.",
+      "careers": [
+        "Energy project manager",
+        "Local content officer",
+        "Petroleum economist",
+        "Regulatory analyst"
+      ]
+    },
+    {
+      "slug": "bachelor-of-applied-economics",
+      "code": "11",
+      "title": "Bachelor of Applied Economics",
+      "level": "degree",
+      "school": "law-management-sciences",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 1,468,000",
+        "international": "$500",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "Builds analytical and quantitative skills to understand markets, public policy and development, with emphasis on data analysis and real-world economic problems.",
+      "careers": [
+        "Economist",
+        "Policy analyst",
+        "Research officer",
+        "Financial analyst"
+      ]
+    },
+    {
+      "slug": "diploma-in-global-business",
+      "code": "12",
+      "title": "Diploma in Global Business",
+      "level": "diploma",
+      "school": "law-management-sciences",
+      "duration": "2 Years",
+      "fees": {
+        "local": "UGX 700,000",
+        "international": "$200",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A two-year diploma introducing international trade, business communication, entrepreneurship and management, with a pathway into degree study.",
+      "careers": [
+        "Business assistant",
+        "Sales and trade officer",
+        "Small business owner"
+      ]
+    },
+    {
+      "slug": "higher-education-certificate-humanities",
+      "code": "13",
+      "title": "Higher Education Certificate - Humanities",
+      "level": "hec",
+      "school": "law-management-sciences",
+      "duration": "1 Year",
+      "fees": {
+        "local": "UGX 782,595",
+        "international": "$250",
+        "per": "semester"
+      },
+      "modes": [
+        "Day"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A one-year bridging programme for applicants who do not yet meet direct-entry requirements, including holders of foreign qualifications. Successful students progress into related KCU degree and diploma programmes.",
+      "careers": [
+        "Progression to a KCU degree or diploma"
+      ]
+    },
+    {
+      "slug": "bachelor-of-science-in-petroleum-geoscience",
+      "code": "14",
+      "title": "Bachelor of Science in Petroleum Geoscience",
+      "level": "degree",
+      "school": "science-computing-engineering",
+      "duration": "4 Years",
+      "fees": {
+        "local": "UGX 2,352,300",
+        "international": "$785",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "A four-year science degree in geology, geophysics and petroleum systems, with field visits to the Albertine Graben and industry partners such as COSL Uganda.",
+      "careers": [
+        "Petroleum geoscientist",
+        "Exploration geologist",
+        "Environmental geoscientist",
+        "Mining and energy analyst"
+      ]
+    },
+    {
+      "slug": "bachelor-of-computer-forensics-and-criminal-investigations",
+      "code": "15",
+      "title": "Bachelor of Computer Forensics and Criminal Investigations",
+      "level": "degree",
+      "school": "science-computing-engineering",
+      "duration": "3 Years",
+      "fees": {
+        "local": "UGX 2,075,000",
+        "international": "$680",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "Combines computing, cyber security and investigative practice to prepare graduates to detect, investigate and prevent digital crime.",
+      "careers": [
+        "Digital forensic investigator",
+        "Cyber security analyst",
+        "Fraud investigator",
+        "IT auditor"
+      ]
+    },
+    {
+      "slug": "bachelor-of-agriculture",
+      "code": "37",
+      "title": "Bachelor of Agriculture",
+      "level": "degree",
+      "school": "science-computing-engineering",
+      "duration": "4 Years",
+      "fees": {
+        "local": "Fees on request",
+        "international": "Fees on request",
+        "per": "semester"
+      },
+      "modes": [
+        "Day",
+        "Weekend"
+      ],
+      "intakes": [
+        "January",
+        "August"
+      ],
+      "overview": "Covers crop and animal production, soil science, agribusiness and sustainable farming, with practical field work that prepares graduates to improve food security and rural livelihoods.",
+      "careers": [
+        "Agricultural officer",
+        "Agribusiness manager",
+        "Extension worker",
+        "Farm manager"
+      ]
+    },
+    {
+      "slug": "certificate-in-rest-ecg-reading",
+      "code": "16",
+      "title": "Certificate in Rest ECG Reading",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "4 Weeks",
+      "fees": {
+        "local": "$500",
+        "international": "$670",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 4 weeks course that builds job-ready skills in rest ecg reading. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-holter-ecg-reading-and-interpretation",
+      "code": "17",
+      "title": "Certificate in Holter ECG Reading and Interpretation",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "2 Weeks",
+      "fees": {
+        "local": "$250",
+        "international": "$400",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 weeks course that builds job-ready skills in holter ecg reading and interpretation. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-stress-ecg-reading-and-interpretation",
+      "code": "18",
+      "title": "Certificate in Stress ECG Reading and Interpretation",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "2 Weeks",
+      "fees": {
+        "local": "$250",
+        "international": "$400",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 weeks course that builds job-ready skills in stress ecg reading and interpretation. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-production-of-herbal-based-creams-gels-and-lotions",
+      "code": "19",
+      "title": "Certificate in Production of Herbal-Based Creams, Gels and Lotions",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "4 Weeks",
+      "fees": {
+        "local": "$115",
+        "international": "$195",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 4 weeks course that builds job-ready skills in production of herbal-based creams, gels and lotions. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-production-of-herbal-based-medicated-soap-and-shampoo",
+      "code": "20",
+      "title": "Certificate in Production of Herbal-Based Medicated Soap and Shampoo",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "4 Weeks",
+      "fees": {
+        "local": "$115",
+        "international": "$195",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 4 weeks course that builds job-ready skills in production of herbal-based medicated soap and shampoo. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-24-hour-bp-monitoring-and-reporting",
+      "code": "21",
+      "title": "Certificate in 24-Hour BP Monitoring and Reporting",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "2 Weeks",
+      "fees": {
+        "local": "$250",
+        "international": "$390",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 weeks course that builds job-ready skills in 24-hour bp monitoring and reporting. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-advanced-cardiac-life-support",
+      "code": "22",
+      "title": "Certificate in Advanced Cardiac Life Support",
+      "level": "certificate",
+      "school": "medicine-health-life-sciences",
+      "duration": "2 Weeks",
+      "fees": {
+        "local": "$300",
+        "international": "$450",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 weeks course that builds job-ready skills in advanced cardiac life support. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-english-proficiency",
+      "code": "23",
+      "title": "Certificate in English Proficiency",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "3 Months",
+      "fees": {
+        "local": "$160",
+        "international": "$300",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 3 months course that builds job-ready skills in english proficiency. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-occupational-health-and-safety",
+      "code": "24",
+      "title": "Certificate in Occupational Health and Safety",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "1 Month",
+      "fees": {
+        "local": "$125",
+        "international": "$240",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 1 month course that builds job-ready skills in occupational health and safety. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-bookkeeping-for-small-and-medium-enterprises",
+      "code": "25",
+      "title": "Certificate in Bookkeeping for Small and Medium Enterprises",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "1 Month",
+      "fees": {
+        "local": "$100",
+        "international": "$165",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 1 month course that builds job-ready skills in bookkeeping for small and medium enterprises. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-strategic-management",
+      "code": "26",
+      "title": "Certificate in Strategic Management",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "1 Month",
+      "fees": {
+        "local": "$100",
+        "international": "$165",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 1 month course that builds job-ready skills in strategic management. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-sacco-management",
+      "code": "27",
+      "title": "Certificate in SACCO Management",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "1 Month",
+      "fees": {
+        "local": "$100",
+        "international": "$165",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 1 month course that builds job-ready skills in sacco management. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-digital-marketing",
+      "code": "28",
+      "title": "Certificate in Digital Marketing",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$120",
+        "international": "$230",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in digital marketing. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-tax-and-credit-management",
+      "code": "29",
+      "title": "Certificate in Tax and Credit Management",
+      "level": "certificate",
+      "school": "law-management-sciences",
+      "duration": "1 Month",
+      "fees": {
+        "local": "$115",
+        "international": "$225",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 1 month course that builds job-ready skills in tax and credit management. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-computer-applications",
+      "code": "30",
+      "title": "Certificate in Computer Applications",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$120",
+        "international": "$250",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in computer applications. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-web-design-development-and-administration",
+      "code": "31",
+      "title": "Certificate in Web Design, Development and Administration",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$160",
+        "international": "$265",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in web design, development and administration. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-computer-graphics",
+      "code": "32",
+      "title": "Certificate in Computer Graphics",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$120",
+        "international": "$180",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in computer graphics. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-ai-with-internet-of-things-using-arduino",
+      "code": "33",
+      "title": "Certificate in AI with Internet of Things using Arduino",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$200",
+        "international": "$315",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in ai with internet of things using arduino. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-cyber-security-for-beginners",
+      "code": "34",
+      "title": "Certificate in Cyber Security for Beginners",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$120",
+        "international": "$200",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in cyber security for beginners. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-digital-forensic-investigations-for-beginners",
+      "code": "35",
+      "title": "Certificate in Digital Forensic Investigations for Beginners",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$120",
+        "international": "$200",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in digital forensic investigations for beginners. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    },
+    {
+      "slug": "certificate-in-organic-farming",
+      "code": "36",
+      "title": "Certificate in Organic Farming",
+      "level": "certificate",
+      "school": "science-computing-engineering",
+      "duration": "2 Months",
+      "fees": {
+        "local": "$115",
+        "international": "$175",
+        "per": "course"
+      },
+      "modes": [
+        "Day",
+        "Weekend",
+        "Blended"
+      ],
+      "intakes": [
+        "Rolling monthly intakes"
+      ],
+      "overview": "A focused, practical 2 months course that builds job-ready skills in organic farming. Taught by KCU faculty and industry practitioners, it suits school leavers, graduates and working professionals.",
+      "careers": [
+        "Upskilling in your current role",
+        "Entry-level roles in the field",
+        "Self-employment"
+      ]
+    }
+  ],
+  "entryRequirements": {
+    "degree": [
+      "Uganda Certificate of Education (UCE) or equivalent with at least five passes.",
+      "Uganda Advanced Certificate of Education (UACE) or equivalent with at least two principal passes.",
+      "Diploma holders should normally have passed with at least a credit.",
+      "Mature-age entry is available for applicants aged 25 and above who pass the mature-age examination or interview."
+    ],
+    "diploma": [
+      "UCE or equivalent with at least five passes.",
+      "UACE or equivalent with at least one principal pass and two subsidiary passes.",
+      "Programme-specific requirements may apply depending on the school and course."
+    ],
+    "hec": [
+      "UCE or equivalent with at least five passes.",
+      "Suitable for applicants who do not meet direct entry requirements for degree programmes.",
+      "Applicants with foreign qualifications that require academic bridging or equivalence are welcome."
+    ],
+    "certificate": [
+      "Open to school leavers, graduates and working professionals.",
+      "Basic proficiency in English.",
+      "Some advanced clinical certificates require a relevant health qualification."
+    ]
+  }
+}

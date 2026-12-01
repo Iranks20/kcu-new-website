@@ -1,0 +1,60 @@
+{
+  "partners": [
+    {
+      "name": "University of Fort Hare",
+      "country": "South Africa",
+      "logo": "/images/partners/ufh.svg"
+    },
+    {
+      "name": "Aleksandër Moisiu University Durrës",
+      "country": "Albania",
+      "logo": "/images/partners/uamd.png"
+    },
+    {
+      "name": "Universidad de Montevideo",
+      "country": "Uruguay",
+      "logo": "/images/partners/montevideo.png"
+    },
+    {
+      "name": "Arab Academy for Science, Technology & Maritime Transport",
+      "country": "Egypt",
+      "logo": "/images/partners/aast.png",
+      "dark": true
+    },
+    {
+      "name": "Superior University",
+      "country": "Pakistan",
+      "logo": "/images/partners/superior.svg"
+    },
+    {
+      "name": "Rosebank International University College",
+      "country": "Ghana",
+      "logo": "/images/partners/riuc.png"
+    },
+    {
+      "name": "Mulago National Referral Hospital",
+      "country": "Uganda",
+      "logo": "/images/partners/mulago.jpg"
+    },
+    {
+      "name": "Kiruddu National Referral Hospital",
+      "country": "Uganda",
+      "logo": "/images/partners/kiruddu.gif"
+    },
+    {
+      "name": "Erasmus+ Programme",
+      "country": "European Union",
+      "logo": "/images/partners/erasmus.svg"
+    },
+    {
+      "name": "Makerere University",
+      "country": "Uganda",
+      "logo": "/images/partners/makerere.webp"
+    },
+    {
+      "name": "RENU",
+      "country": "Uganda",
+      "logo": "/images/partners/renu.png"
+    }
+  ]
+}

@@ -44,3 +44,9 @@ next-env.d.ts
 public/newsletter/SEPTEMBER Journal Issue 08.pdf
 public/newsletter/JULY Journal 4 v-2.pdf
 public/newsletter/JUNE Journal 4 v-6.pdf
+
+# Payload: local uploads when S3 is not configured
+/media
+
+# Example env file is safe to commit
+!.env.example
