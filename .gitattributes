@@ -1,0 +1,2 @@
+# The content snapshot is written by scripts (on Windows and in GitHub Actions): keep LF everywhere.
+src/content/data/*.json text eol=lf

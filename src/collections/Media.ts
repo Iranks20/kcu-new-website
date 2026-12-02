@@ -38,6 +38,8 @@ export const Media: CollectionConfig = {
     ],
   },
   upload: {
+    // Where uploads are saved when S3 storage is not configured (see src/payload.config.ts).
+    staticDir: process.env.MEDIA_DIR || "media",
     mimeTypes: ["image/*", "application/pdf", "video/mp4", "video/webm"],
     focalPoint: true,
     imageSizes: [

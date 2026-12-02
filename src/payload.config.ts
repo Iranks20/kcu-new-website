@@ -22,13 +22,15 @@ import { Vacancies } from "./collections/Vacancies";
 import { pageGlobals } from "./globals/Pages";
 import { Navigation, SiteSettings } from "./globals/Settings";
 import { withGlobalSiteSync, withSiteSync } from "./cms/sync/hooks";
+import { siteSnapshotEndpoint } from "./cms/endpoints/site-snapshot";
+import { migrations } from "./migrations";
 
 const filename = fileURLToPath(import.meta.url);
 const dirname = path.dirname(filename);
 
 // Uploads go to S3-compatible storage (Cloudflare R2 or AWS S3) once S3_BUCKET is set.
-// Without it, files are saved to /media on local disk, which is fine for development
-// but not on Netlify, where the server's disk is wiped between requests.
+// Without it, files are saved on the server's disk: MEDIA_DIR, or ./media by default.
+// On cPanel, MEDIA_DIR should point outside the app's folder so redeploys never remove uploads.
 const useS3 = Boolean(process.env.S3_BUCKET);
 
 export default buildConfig({
@@ -60,6 +62,7 @@ export default buildConfig({
     .map(withSiteSync)
     .concat(Users),
   globals: [...pageGlobals, SiteSettings, Navigation].map(withGlobalSiteSync),
+  endpoints: [siteSnapshotEndpoint],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   serverURL: process.env.NEXT_PUBLIC_SERVER_URL || "",
@@ -67,6 +70,9 @@ export default buildConfig({
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },
     migrationDir: path.resolve(dirname, "migrations"),
+    // In production the schema is only changed by migrations (npm run payload migrate:create), applied on start-up.
+    // In development Payload keeps updating the schema as collections change.
+    prodMigrations: migrations,
   }),
   sharp,
   plugins: [

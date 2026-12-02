@@ -50,3 +50,7 @@ public/newsletter/JUNE Journal 4 v-6.pdf
 
 # Example env file is safe to commit
 !.env.example
+
+# Static website build: files downloaded from the admin, and the upload zip
+/public/cms-media
+/kcu-site.zip

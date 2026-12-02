@@ -60,3 +60,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...news.map((n) => ({ url: url(`/news/${n.slug}`), lastModified: n.date, priority: 0.5 })),
   ];
 }
+
+// Written once at build time (needed for the static website build).
+export const dynamic = "force-static";

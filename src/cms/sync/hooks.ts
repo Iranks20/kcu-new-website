@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Keeps the website in step with the admin. After content is saved or deleted:
 // - in development, the JSON snapshot is refreshed a moment later, so the local site updates on its own;
-// - in production, a Netlify build is started (NETLIFY_BUILD_HOOK_URL), which pulls the content and redeploys.
+// - in production, the GitHub "Deploy website" workflow is started (GITHUB_DEPLOY_TOKEN, GITHUB_REPO), which
+//   reads the content from /api/site-snapshot, builds the static site and uploads it to cPanel.
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig, GlobalAfterChangeHook, GlobalConfig, Payload, PayloadRequest } from "payload";
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -23,14 +24,23 @@ async function sync(payload: Payload, req: PayloadRequest, reason: string) {
     return;
   }
 
-  const hook = process.env.NETLIFY_BUILD_HOOK_URL;
-  if (!hook) return;
-  try {
-    await fetch(`${hook}?trigger_title=${encodeURIComponent(`CMS: ${reason}`)}`, { method: "POST" });
-    payload.logger.info(`[cms] Rebuild started after ${reason}`);
-  } catch (err) {
-    payload.logger.warn(`[cms] Could not start a rebuild: ${String(err)}`);
-  }
+  const { GITHUB_DEPLOY_TOKEN: token, GITHUB_REPO: repo, GITHUB_DEPLOY_REF: ref = "main" } = process.env;
+  if (!token || !repo) return;
+  // Editors often save several things in a row: wait until it has been quiet for 30 seconds, then rebuild once.
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/deploy-site.yml/dispatches`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+        body: JSON.stringify({ ref, inputs: { reason: `CMS: ${reason}`.slice(0, 100) } }),
+      });
+      if (!res.ok) throw new Error(`${res.status} ${await res.text()}`);
+      payload.logger.info(`[cms] Website rebuild started after ${reason}`);
+    } catch (err) {
+      payload.logger.warn(`[cms] Could not start the website rebuild: ${String(err)}`);
+    }
+  }, 30_000);
 }
 
 /** Saving a draft doesn't change the live site, unless it unpublishes a published document. */

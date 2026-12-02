@@ -34,7 +34,8 @@ async function all(payload: Payload, collection: any, sort: string, where?: any)
 const published = { _status: { equals: "published" } };
 const global = (payload: Payload, slug: any) => payload.findGlobal({ slug, depth: 3, overrideAccess: true }) as Promise<Doc>;
 
-export async function pullContent(payload: Payload) {
+/** Every snapshot file's JSON text, keyed by file name (without .json). Also served to the static-site build by /api/site-snapshot. */
+export async function buildSnapshot(payload: Payload): Promise<Record<string, string>> {
   const files: Record<string, unknown> = {};
 
   // Collections
@@ -419,15 +420,23 @@ export async function pullContent(payload: Payload) {
     flyers: (campaign.flyers ?? []).map((f: any) => ({ title: f.title, file: src(f.file) })),
   };
 
-  // Write only files whose content changed, so the dev server reloads only what it needs to.
+  return Object.fromEntries(Object.entries(files).map(([file, data]) => [file, JSON.stringify(strip(data), null, 2) + "\n"]));
+}
+
+/** Writes the snapshot files that changed, so the dev server reloads only what it needs to. Returns their names. */
+export function writeSnapshot(snapshot: Record<string, string>): string[] {
   fs.mkdirSync(dataDir, { recursive: true });
   const changed: string[] = [];
-  for (const [file, data] of Object.entries(files)) {
-    const text = JSON.stringify(strip(data), null, 2) + "\n";
+  for (const [file, text] of Object.entries(snapshot)) {
+    if (!/^[a-z-]+$/.test(file)) throw new Error(`Unexpected snapshot file name: ${file}`);
     const target = path.join(dataDir, `${file}.json`);
     if (fs.existsSync(target) && fs.readFileSync(target, "utf8") === text) continue;
     fs.writeFileSync(target, text);
     changed.push(file);
   }
   return changed;
+}
+
+export async function pullContent(payload: Payload): Promise<string[]> {
+  return writeSnapshot(await buildSnapshot(payload));
 }

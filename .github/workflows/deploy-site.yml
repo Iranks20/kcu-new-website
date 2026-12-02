@@ -1,0 +1,55 @@
+# Rebuilds the public website from the admin's published content and uploads it to cPanel (public_html).
+# Started automatically a moment after someone publishes in the admin (src/cms/sync/hooks.ts),
+# or by hand: GitHub → Actions → "Deploy website" → Run workflow.
+#
+# Repository settings needed (Settings → Secrets and variables → Actions):
+#   Variables: CMS_URL               e.g. https://admin.kcu.ac.ug
+#   Secrets:   SITE_SNAPSHOT_TOKEN   same value as on the admin server
+#              FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   an FTP account whose folder is public_html
+name: Deploy website
+
+on:
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why the website is being rebuilt
+        required: false
+        default: Manual run
+
+# One deploy at a time. A new request waits for the running one instead of cancelling it mid-upload.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and upload (${{ inputs.reason }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build the website from published content
+        run: npm run build:site
+        env:
+          CMS_URL: ${{ vars.CMS_URL }}
+          SITE_SNAPSHOT_TOKEN: ${{ secrets.SITE_SNAPSHOT_TOKEN }}
+          # Fail instead of quietly publishing old content if the admin can't be reached.
+          CMS_PULL_STRICT: "1"
+
+      - name: Upload changed files to cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./out/
+          server-dir: ./
