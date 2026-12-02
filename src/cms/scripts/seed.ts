@@ -132,11 +132,26 @@ async function create(collection: any, data: Record<string, any>) {
 }
 
 async function main() {
-  if (process.env.SEED_RESET !== "1") {
+  // SEED_IF_EMPTY=1 (npm run cms:seed:if-empty): import only into a database that has no content yet, and
+  // otherwise do nothing. Safe to run on every start-up of a new server; it never touches edited content.
+  const ifEmpty = process.env.SEED_IF_EMPTY === "1";
+  if (!ifEmpty && process.env.SEED_RESET !== "1") {
     console.error("This deletes all content in the database and imports the snapshot again. Re-run with SEED_RESET=1 to continue.");
     process.exit(1);
   }
   payload = await getPayload({ config });
+
+  if (ifEmpty) {
+    const [{ totalDocs: schoolCount }, { totalDocs: newsCount }] = await Promise.all([
+      payload.count({ collection: "schools", overrideAccess: true }),
+      payload.count({ collection: "news", overrideAccess: true }),
+    ]);
+    if (schoolCount || newsCount) {
+      console.log("[cms:seed] The database already has content; nothing imported.");
+      return;
+    }
+    console.log("[cms:seed] Empty database: importing the content snapshot…");
+  }
 
   console.log("Deleting existing content…");
   for (const collection of CONTENT_COLLECTIONS) await payload.delete({ collection, where: { id: { exists: true } }, context });
