@@ -3,7 +3,8 @@ import { ArrowRight, ArrowUpRight, CalendarDays, CreditCard, LifeBuoy } from "lu
 import { CtaBand, PageHero, Section, SectionHeading, TextLink } from "@/components/ui";
 import { AskAssistantButton } from "@/components/assistant/ask-button";
 import { calendarTerms } from "@/content/calendar";
-import { feeSteps, studentPortals, studentSupport, studentTasks } from "@/content/audiences";
+import { counselling, deanOfStudents, feeSteps, graduation, studentPortals, studentSupport, studentTasks } from "@/content/audiences";
+import { MessageBlock } from "@/components/message-block";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { formatDate, isExternal } from "@/lib/utils";
@@ -136,7 +137,70 @@ export default function StudentsPage() {
             <Link href="/library" className="inline-flex h-11 items-center rounded-full border border-slate-300 bg-white px-5 text-sm font-semibold text-ink hover:border-ink">Library</Link>
           </div>
         </div>
+        {(counselling.intro || graduation.intro) && (
+          <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+            {[
+              counselling.intro && { href: "/students/counselling", title: "Counselling and guidance", text: counselling.intro },
+              graduation.intro && { href: "/students/graduation", title: "Graduation", text: graduation.intro },
+            ]
+              .filter((l): l is { href: string; title: string; text: string } => Boolean(l))
+              .map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="group flex h-full flex-col rounded-2xl bg-white p-6 ring-1 ring-slate-200 transition hover:shadow-card">
+                    <span className="flex items-center justify-between gap-4 text-lg font-semibold text-ink">
+                      {l.title}
+                      <ArrowRight className="size-5 text-primary-600 transition group-hover:translate-x-1" aria-hidden />
+                    </span>
+                    <span className="mt-2 text-[0.9375rem] text-slate-600">{l.text}</span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        )}
       </Section>
+
+      {deanOfStudents.message && (
+        <Section id="dean-of-students">
+          <MessageBlock message={deanOfStudents.message} eyebrow="Office of the Dean of Students" fallbackHeading="A message from the Dean of Students" />
+          {deanOfStudents.commitments.length > 0 && (
+            <ul className="mt-14 grid gap-5 sm:grid-cols-3">
+              {deanOfStudents.commitments.map((c) => (
+                <li key={c.title} className="rounded-2xl border border-slate-200 p-6">
+                  <h3 className="text-lg">{c.title}</h3>
+                  <p className="mt-2 text-[0.9375rem] text-slate-600">{c.text}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+          {(deanOfStudents.studentActions.length > 0 || deanOfStudents.officeAreas.length > 0) && (
+            <div className="mt-10 grid gap-8 lg:grid-cols-2">
+              {deanOfStudents.studentActions.length > 0 && (
+                <div>
+                  <h3 className="text-lg">What we ask of every student</h3>
+                  <ul className="mt-4 space-y-2.5 text-slate-600">
+                    {deanOfStudents.studentActions.map((a) => (
+                      <li key={a} className="flex gap-3">
+                        <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary-600" />
+                        {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {deanOfStudents.officeAreas.length > 0 && (
+                <div>
+                  <h3 className="text-lg">The office supports</h3>
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {deanOfStudents.officeAreas.map((a) => (
+                      <li key={a} className="rounded-full bg-brand-50 px-4 py-1.5 text-sm font-medium text-ink ring-1 ring-brand-100">{a}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </Section>
+      )}
       <CtaBand tone="quiet" title="Know someone who should study at KCU?" text="Share the January 2027 intake with friends and family." />
     </>
   );

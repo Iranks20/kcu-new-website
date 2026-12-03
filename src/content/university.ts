@@ -43,3 +43,11 @@ export const latestGraduation: { name: string; date: string; graduates: string; 
 export const achievementSlugs: string[] = data.achievementSlugs;
 
 export const joinSteps: { title: string; text: string }[] = data.joinSteps;
+
+/** How fees work (Admissions page). Programme fees themselves are on each programme. */
+export const feesInfo: { intro: string; info: string; responsibilities: string[]; categories: string[] } = (data as { fees?: typeof feesInfo }).fees ?? {
+  intro: "",
+  info: "",
+  responsibilities: [],
+  categories: [],
+};

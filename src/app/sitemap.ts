@@ -6,6 +6,8 @@ import { events } from "@/content/events";
 import { stories } from "@/content/stories";
 import { site } from "@/content/site";
 import { allStaff } from "@/content/staff";
+import { counselling, graduation } from "@/content/audiences";
+import { qualityAssurance } from "@/content/people";
 
 const pages = [
   "",
@@ -46,6 +48,10 @@ const pages = [
   "/privacy",
   "/terms",
   "/accessibility",
+  // Pages that exist only once their content is set in the admin.
+  ...(counselling.intro || counselling.message ? ["/students/counselling"] : []),
+  ...(graduation.intro || graduation.checklist.length ? ["/students/graduation"] : []),
+  ...(qualityAssurance.intro || qualityAssurance.message ? ["/about/quality-assurance"] : []),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

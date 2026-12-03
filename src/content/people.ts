@@ -4,7 +4,10 @@
 
 import data from "./data/people.json";
 
-export type Person = { name: string; role: string; image?: string };
+export type Person = { name: string; role: string; image?: string; bio?: string[] };
+
+/** A signed message on a page (Guild President, Dean of Students, QA Director…), set in the admin. */
+export type Message = { name: string; role: string; image?: string; heading: string; message: string[]; signOff: string };
 
 export const viceChancellor: Person & { image: string; message: string[] } = data.viceChancellor;
 
@@ -14,6 +17,11 @@ export const council = data.council as Person[];
 export const guildLeaders = data.guildLeaders as Person[];
 export const guildCabinet = data.guildCabinet as Person[];
 export const qaTeam = data.qaTeam as Person[];
+
+/** The Quality Assurance page (/about/quality-assurance). */
+export const qualityAssurance: { intro: string; message?: Message; functions: { title: string; text: string }[] } = (
+  data as { qualityAssurance?: typeof qualityAssurance }
+).qualityAssurance ?? { intro: "", functions: [] };
 
 export type DirectoryEntry = Person & { unit: string; department?: string };
 

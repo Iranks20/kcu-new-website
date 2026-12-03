@@ -148,25 +148,32 @@
     ],
     "spotlight": [
       {
-        "name": "Dr. Samuel Kato",
-        "programme": "MBChB, 2023",
-        "now": "Medical Officer, a regional referral hospital",
-        "quote": "My clinical rotations prepared me for the pace of a busy referral hospital from my first day.",
-        "sample": true
+        "name": "Dr. Mujawimana Alphonsina",
+        "programme": "",
+        "now": "Paediatrician",
+        "quote": "King Ceasor University gave me more than a medical education—it gave me a home where I learned discipline, compassion, and the joy of teaching. Returning as a lecturer has been one of my greatest privileges.",
+        "image": "/media/alumni-dr-mujawimana-alphonsina.webp"
       },
       {
-        "name": "Esther Nabirye",
-        "programme": "Bachelor of Laws, 2024",
-        "now": "Associate, a Kampala law firm",
-        "quote": "The moot court gave me the confidence to stand up in a real courtroom.",
-        "sample": true
+        "name": "Dr. Hashaka Gerald",
+        "programme": "",
+        "now": "Gynaecologist",
+        "quote": "Dear Students: hold onto your curiosity and never underestimate the impact of kindness in medicine. The small things you do for a patients today will stay with them forever.",
+        "image": "/media/alumni-dr-hashaka-gerald.webp"
       },
       {
-        "name": "Ali Hussein Omar",
-        "programme": "Bachelor of Business Administration, 2022",
-        "now": "Founder, a logistics start-up in Juba",
-        "quote": "KCU's weekend classes let me study while running my business.",
-        "sample": true
+        "name": "Mugisha Brian",
+        "programme": "",
+        "now": "Business Administrator",
+        "quote": "Today, I actively drive impactful growth strategies within my organization, applying the agile mindset I developed on campus. KCU did not just give me a degree; it transformed me into a catalyst for regional economic development.",
+        "image": "/media/alumni-mugisha-brian.webp"
+      },
+      {
+        "name": "Kwizera Thomas",
+        "programme": "",
+        "now": "Oil Mining Expert",
+        "quote": "Today, am working in the gold mining industry, making me one of the beneficiaries of the course. My academic background has helped me understand geological formations, mineral deposits and mining processes, contributing to my professional success",
+        "image": "/media/alumni-kwizera-thomas.webp"
       }
     ]
   }

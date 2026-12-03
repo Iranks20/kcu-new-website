@@ -26,5 +26,5 @@ export const alumni: {
   ceremonies: string;
   benefits: { title: string; text: string }[];
   /** Entries with `sample: true` are fictional, to be replaced with real, consented profiles. */
-  spotlight: { name: string; programme: string; now: string; quote: string; sample?: boolean }[];
+  spotlight: { name: string; programme: string; now: string; quote: string; image?: string; sample?: boolean }[];
 } = data.alumni;

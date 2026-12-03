@@ -12,6 +12,7 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "cms:pull": "cross-env NODE_OPTIONS=--no-deprecation payload run src/cms/scripts/pull.ts",
+    "cms:import-old-site": "cross-env NODE_OPTIONS=--no-deprecation payload run src/cms/scripts/import-old-site.ts",
     "cms:seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/cms/scripts/seed.ts",
     "cms:seed:if-empty": "cross-env SEED_IF_EMPTY=1 NODE_OPTIONS=--no-deprecation payload run src/cms/scripts/seed.ts",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",

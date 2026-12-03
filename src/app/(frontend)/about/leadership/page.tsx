@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
+import { Biographies } from "@/components/biographies";
 import { PersonCard } from "@/components/cards";
 import { council, management, trustees } from "@/content/people";
 
@@ -43,6 +44,7 @@ export default function LeadershipPage() {
               <PersonCard key={`${g.id}-${p.name}`} person={p} />
             ))}
           </div>
+          <Biographies people={g.people} />
         </Section>
       ))}
     </>

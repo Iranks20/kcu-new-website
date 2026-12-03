@@ -311,7 +311,7 @@
     {
       "slug": "bachelor-of-oil-and-gas-management",
       "code": "10",
-      "title": "Bachelor of Oil and Gas Management",
+      "title": "Bachelor of Oil, Gas and Energy Management",
       "level": "degree",
       "school": "law-management-sciences",
       "duration": "3 Years",
@@ -469,34 +469,6 @@
         "Cyber security analyst",
         "Fraud investigator",
         "IT auditor"
-      ]
-    },
-    {
-      "slug": "bachelor-of-agriculture",
-      "code": "37",
-      "title": "Bachelor of Agriculture",
-      "level": "degree",
-      "school": "science-computing-engineering",
-      "duration": "4 Years",
-      "fees": {
-        "local": "Fees on request",
-        "international": "Fees on request",
-        "per": "semester"
-      },
-      "modes": [
-        "Day",
-        "Weekend"
-      ],
-      "intakes": [
-        "January",
-        "August"
-      ],
-      "overview": "Covers crop and animal production, soil science, agribusiness and sustainable farming, with practical field work that prepares graduates to improve food security and rural livelihoods.",
-      "careers": [
-        "Agricultural officer",
-        "Agribusiness manager",
-        "Extension worker",
-        "Farm manager"
       ]
     },
     {
@@ -1072,7 +1044,9 @@
       "Uganda Certificate of Education (UCE) or equivalent with at least five passes.",
       "Uganda Advanced Certificate of Education (UACE) or equivalent with at least two principal passes.",
       "Diploma holders should normally have passed with at least a credit.",
-      "Mature-age entry is available for applicants aged 25 and above who pass the mature-age examination or interview."
+      "Mature entry: applicants should normally be at least 25 years old at the time of application.",
+      "Mature entry: applicants may be required to sit and pass a mature age entry examination or interview approved by the University.",
+      "Mature entry: relevant work experience, prior learning, and professional background may be considered during assessment."
     ],
     "diploma": [
       "UCE or equivalent with at least five passes.",
@@ -1080,9 +1054,9 @@
       "Programme-specific requirements may apply depending on the school and course."
     ],
     "hec": [
-      "UCE or equivalent with at least five passes.",
-      "Suitable for applicants who do not meet direct entry requirements for degree programmes.",
-      "Applicants with foreign qualifications that require academic bridging or equivalence are welcome."
+      "Applicants should have UCE or equivalent with at least five passes.",
+      "HEC provides a bridging pathway for applicants who do not meet direct entry requirements for degree programmes.",
+      "Applicants with foreign qualifications may use HEC pathways where their credentials require academic bridging or equivalence support."
     ],
     "certificate": [
       "Open to school leavers, graduates and working professionals.",

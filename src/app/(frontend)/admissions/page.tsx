@@ -6,7 +6,7 @@ import { Credentials } from "@/components/credentials";
 import { FeesCalculator } from "@/components/fees-calculator";
 import { entryRequirements, levelLabels, programmes, type Level } from "@/content/programmes";
 import { schools } from "@/content/schools";
-import { admissionFaqs, applicationSteps, funding, intakes, requiredDocuments } from "@/content/university";
+import { admissionFaqs, applicationSteps, feesInfo, funding, intakes, requiredDocuments } from "@/content/university";
 import { site } from "@/content/site";
 import { CurrencyToggle, FeeAmount } from "@/components/fee-amount";
 import { GraduateOutcomes } from "@/components/outcomes";
@@ -139,7 +139,7 @@ export default function AdmissionsPage() {
         <SectionHeading
           eyebrow="Fees"
           title="Clear, affordable tuition"
-          intro="Tuition per semester for degrees, diplomas and bridging courses, and per course for short courses. Functional fees may apply."
+          intro={feesInfo.intro || "Tuition per semester for degrees, diplomas and bridging courses, and per course for short courses. Functional fees may apply."}
         />
         <div id="calculator" className="mb-12 scroll-mt-40">
           <FeesCalculator
@@ -187,6 +187,39 @@ export default function AdmissionsPage() {
             </details>
           ))}
         </div>
+        {(feesInfo.info || feesInfo.responsibilities.length > 0 || feesInfo.categories.length > 0) && (
+          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            {feesInfo.info && (
+              <div className="rounded-2xl bg-white p-6 shadow-card">
+                <h3 className="text-lg">How fees are set</h3>
+                <p className="mt-3 text-[0.9375rem] text-slate-600">{feesInfo.info}</p>
+              </div>
+            )}
+            {feesInfo.responsibilities.length > 0 && (
+              <div className="rounded-2xl bg-white p-6 shadow-card">
+                <h3 className="text-lg">Your responsibilities</h3>
+                <ul className="mt-3 space-y-2.5 text-[0.9375rem] text-slate-600">
+                  {feesInfo.responsibilities.map((r) => (
+                    <li key={r} className="flex gap-3">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary-600" aria-hidden />
+                      {r}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {feesInfo.categories.length > 0 && (
+              <div className="rounded-2xl bg-white p-6 shadow-card">
+                <h3 className="text-lg">What fees include</h3>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {feesInfo.categories.map((c) => (
+                    <li key={c} className="rounded-full bg-brand-50 px-3 py-1 text-sm text-ink ring-1 ring-brand-100">{c}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
       </Section>
 
       <GraduateOutcomes className="border-b border-slate-100" />

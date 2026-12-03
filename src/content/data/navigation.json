@@ -241,8 +241,16 @@
               "href": "/students"
             },
             {
+              "label": "Graduation",
+              "href": "/students/graduation"
+            },
+            {
               "label": "Student support",
               "href": "/campus-life#support"
+            },
+            {
+              "label": "Counselling & guidance",
+              "href": "/students/counselling"
             },
             {
               "label": "Accommodation",
@@ -311,6 +319,10 @@
             {
               "label": "Leadership & governance",
               "href": "/about/leadership"
+            },
+            {
+              "label": "Quality assurance",
+              "href": "/about/quality-assurance"
             },
             {
               "label": "Policies & strategic plan",

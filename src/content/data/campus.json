@@ -122,5 +122,30 @@
     ],
     "poster": "/media/video/kcu-campus-aerial.webp",
     "duration": "1:16"
+  },
+  "guild": {
+    "intro": "The King Ceasor University Students Guild is the representative body of the student community, working to enhance the university experience for all students.",
+    "about": [
+      "The Guild is a vibrant and proactive organization whose student leaders advocate for student rights, organize engaging activities, and foster unity and inclusivity across the student body.",
+      "The Guild serves as the voice of the student community, championing student interests and promoting academic excellence, personal growth, and wellbeing."
+    ],
+    "areas": [
+      "Advocacy and student representation",
+      "Events, activities, and campus initiatives",
+      "Student support and welfare",
+      "Collaboration, engagement, leadership, and volunteering opportunities"
+    ],
+    "message": {
+      "name": "Mr. Muhoozi Daniel Noah",
+      "role": "Guild President, 2026/2027",
+      "image": "/images/council/mr-muhoozi-daniel-noah.webp",
+      "heading": "Communication from the Guild Office",
+      "message": [
+        "Welcome to the 2026/2027 Guild term. It is an honor to serve as your Guild President and to represent your interests. Together with the Guild Cabinet, I am committed to promoting academic excellence, student welfare and meaningful opportunities for personal and professional growth.",
+        "Our focus is simple: Students First. We will work closely with University Management to address student concerns, strengthen academic support and create an inclusive campus environment where every voice matters.",
+        "I invite you to engage with your Guild, share your ideas and hold us accountable as we work together to build a stronger King Ceasor University."
+      ],
+      "signOff": "Yours in service, Muhoozi Daniel Noah."
+    }
   }
 }

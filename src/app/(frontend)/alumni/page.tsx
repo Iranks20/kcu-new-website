@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { BookOpen, Briefcase, CalendarHeart, HandHeart, Network, Users } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
 import { Avatar, SampleLabel } from "@/components/cards";
@@ -6,6 +7,7 @@ import { SimpleForm } from "@/components/simple-form";
 import { alumni } from "@/content/opportunities";
 import { schools } from "@/content/schools";
 import { site } from "@/content/site";
+import { asset } from "@/lib/utils";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/alumni" },
@@ -53,10 +55,14 @@ export default function AlumniPage() {
               {a.sample && <SampleLabel className="w-fit" />}
               <blockquote className="heading mt-4 flex-1 text-lg leading-snug text-ink">“{a.quote}”</blockquote>
               <figcaption className="mt-6 flex items-center gap-4 border-t border-slate-100 pt-5">
-                <Avatar name={a.name} />
+                {a.image ? (
+                  <Image src={asset(a.image)} alt={`Portrait of ${a.name}`} width={56} height={56} className="size-14 shrink-0 rounded-full object-cover object-top ring-2 ring-white" />
+                ) : (
+                  <Avatar name={a.name} />
+                )}
                 <div>
                   <p className="font-semibold text-ink">{a.name}</p>
-                  <p className="text-sm text-slate-500">{a.programme}</p>
+                  {a.programme && <p className="text-sm text-slate-500">{a.programme}</p>}
                   <p className="text-sm text-slate-500">{a.now}</p>
                 </div>
               </figcaption>

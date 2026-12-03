@@ -5,6 +5,8 @@ import { Badge, Button, CtaBand, PageHero, Section, SectionHeading, TextLink } f
 import { NewsCard, PersonCard, StoryCard } from "@/components/cards";
 import { accommodation, clubs, supportServices } from "@/content/campus";
 import { guildCabinet, guildLeaders } from "@/content/people";
+import { guild } from "@/content/campus";
+import { MessageBlock } from "@/components/message-block";
 import { gallery } from "@/content/gallery";
 import { news } from "@/content/news";
 import { asset } from "@/lib/utils";
@@ -62,8 +64,30 @@ export default function CampusLifePage() {
         <SectionHeading
           eyebrow="Student Guild"
           title="Led by students, for students"
-          intro="The Guild represents every student on University Council and committees, and runs welfare, academic, sports and cultural programmes."
+          intro={guild.intro || "The Guild represents every student on University Council and committees, and runs welfare, academic, sports and cultural programmes."}
         />
+        {(guild.about.length > 0 || guild.areas.length > 0) && (
+          <div className="mb-12 grid gap-8 lg:grid-cols-2">
+            <div className="space-y-4 text-lg text-slate-600">
+              {guild.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+            {guild.areas.length > 0 && (
+              <div className="rounded-2xl bg-white p-6 shadow-card sm:p-8">
+                <h3 className="text-lg">Key areas of work</h3>
+                <ul className="mt-4 space-y-2.5 text-slate-600">
+                  {guild.areas.map((a) => (
+                    <li key={a} className="flex gap-3">
+                      <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary-600" />
+                      {a}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
           {guildLeaders.map((p) => (
             <PersonCard key={p.name} person={p} />
@@ -83,6 +107,11 @@ export default function CampusLifePage() {
             ))}
           </ul>
         </details>
+        {guild.message && (
+          <div className="mt-16 rounded-3xl bg-white p-6 shadow-card sm:p-10">
+            <MessageBlock message={guild.message} eyebrow="Communication from the Guild Office" fallbackHeading="A message from the Guild President" />
+          </div>
+        )}
       </Section>
 
       {/* Clubs */}

@@ -3,6 +3,7 @@
 // `npm run cms:pull` refreshes from the database before every build.
 
 import data from "./data/campus.json";
+import type { Message } from "./people";
 
 export const clubs: { name: string; type: string; text: string }[] = data.clubs;
 
@@ -20,3 +21,10 @@ export const campusTour: {
   poster: string;
   duration: string;
 } = data.campusTour;
+
+/** The Student Guild section of the Campus life page (the leaders themselves are in people.ts). */
+export const guild: { intro: string; about: string[]; areas: string[]; message?: Message } = (data as { guild?: typeof guild }).guild ?? {
+  intro: "",
+  about: [],
+  areas: [],
+};

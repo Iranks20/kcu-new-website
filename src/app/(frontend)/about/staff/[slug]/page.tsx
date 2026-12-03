@@ -76,11 +76,19 @@ export default async function StaffProfilePage({ params }: PageProps<"/about/sta
           <div className="space-y-10 lg:col-span-8">
             <div>
               <h2 className="text-2xl sm:text-3xl">About</h2>
+              {person.bio?.length ? (
+                <div className="mt-4 space-y-5 text-lg leading-8 text-slate-700">
+                  {person.bio.map((p) => (
+                    <p key={p}>{p}</p>
+                  ))}
+                </div>
+              ) : (
               <p className="mt-4 text-lg leading-8 text-slate-700">
                 {person.name} serves as {person.role}
                 {person.department ? ` in the ${person.department}` : ""} at King Ceasor University
                 {school ? `, within the ${school.name}` : ""}. {school ? `The school ${school.tagline.charAt(0).toLowerCase()}${school.tagline.slice(1).replace(/\.?$/, ".")}` : "The role supports the University's teaching, research and service to students."}
               </p>
+              )}
             </div>
 
             {centres.length > 0 && (

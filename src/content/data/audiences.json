@@ -123,20 +123,24 @@
     "librarian": {
       "name": "Mr. Eric Keziron Oloo",
       "role": "University Librarian",
-      "image": "/media/university-management-mr-eric-keziron-oloo.webp"
+      "image": "/media/university-management-mr-eric-keziron-oloo.webp",
+      "bio": [
+        "Mr. Eric Keziron Oloo is an information science professional with extensive experience in library management, information systems, and knowledge organization, serving as University Librarian.",
+        "He is pursuing a PhD in Information Science at Makerere University and already holds an MSc in Information Science, a Bachelor of Library and Information Science, a Uganda Diploma in Business Studies, and specialized training in data and documentation management."
+      ]
     },
     "hours": [
       {
-        "days": "Monday – Friday",
-        "time": "8:00 AM – 9:00 PM"
+        "days": "Monday to Friday",
+        "time": "7:30 AM - 9:00 PM"
       },
       {
         "days": "Saturday",
-        "time": "9:00 AM – 5:00 PM"
+        "time": "8:00 AM - 1:00 PM"
       },
       {
-        "days": "Sunday & public holidays",
-        "time": "Closed (extended hours during examinations)"
+        "days": "Public Holidays",
+        "time": "Closed except on special arrangements"
       }
     ],
     "services": [
@@ -164,6 +168,63 @@
         "title": "Visitors",
         "text": "Researchers from other institutions can use the Library for reference with prior arrangement."
       }
+    ],
+    "welcome": [
+      "Welcome to King Ceasor University (KCU) Library, a knowledge hub and home to some of the best study spots on campus. Our theme is automated and user-centered academic library services: a catalyst to academic excellence, research, and innovation.",
+      "The library offers multifaceted resources and services accessible both physically and remotely in support of the academic mission of the University.",
+      "The library also fosters collaboration with different KCU schools and departments in building strong and relevant collections. KCU Library subscribes to the Consortium of Uganda University Libraries (CUUL) for effective collaboration and resource sharing among university and institutional libraries in Uganda, ensuring access to state-of-the-art library resources and services.",
+      "Please do not hesitate to seek support from our librarians at all times. We shall always offer you professional library and information services with a smile."
+    ],
+    "theme": "Automated and user-centered academic library services: a catalyst to academic excellence, research, and innovation.",
+    "vision": "An indispensable research, innovation, and knowledge hub.",
+    "mission": "To embrace emerging technologies and best practices in the provision of exceptional library and information services.",
+    "values": [
+      {
+        "title": "Equity",
+        "text": "We recognize and address the unique needs of our users to ensure they have an equal opportunity for academic excellence."
+      },
+      {
+        "title": "Integrity",
+        "text": "We ensure moral soundness and uphold intellectual honesty and ethical use of information."
+      },
+      {
+        "title": "Innovation",
+        "text": "We continuously seek new and creative ways to enhance library services and resources."
+      },
+      {
+        "title": "Learning",
+        "text": "We provide relevant resources to support teaching, learning, and research."
+      },
+      {
+        "title": "Accountability",
+        "text": "We ensure that all resources entrusted to the library are used efficiently, effectively, and responsibly to achieve their purpose."
+      }
+    ],
+    "eResourceSteps": [
+      "Download the MyLoft app from Play Store for Android users or App Store for iOS.",
+      "For computers, install the MyLoft extension in Google Chrome.",
+      "Under institutions, select Consortium of Uganda University Libraries, Uganda.",
+      "Log in using the credentials received from the library."
+    ],
+    "rules": [
+      "Maximum silence should be observed in the library.",
+      "Food, drinks, smoking, and disruptive phone use are not allowed.",
+      "Reference books should be used within the library.",
+      "Library furniture and resources should be handled responsibly."
+    ],
+    "faqs": [
+      {
+        "q": "How do I enroll for library services?",
+        "a": "Visit the library reception to create an account and access library resources both on and off campus."
+      },
+      {
+        "q": "How do I access e-resources?",
+        "a": "Download the MyLoft app from Play Store for Android users or App Store for iOS. For computers, install the MyLoft extension in Google Chrome. Under institutions, select Consortium of Uganda University Libraries, Uganda. Log in using the credentials received from the library."
+      },
+      {
+        "q": "How do I access the library catalogue?",
+        "a": "Visit the online Library Catalogue and search for the resources you need. Library staff can help if you need support."
+      }
     ]
   },
   "strategicPriorities": [
@@ -183,5 +244,151 @@
       "title": "Technology in learning",
       "text": "Blended learning through K-Class and digital services for students and staff."
     }
-  ]
+  ],
+  "deanOfStudents": {
+    "intro": "The Office of the Dean of Students supports a university community shaped by academic excellence, integrity, holistic development, welfare, guidance, and responsible service to society.",
+    "message": {
+      "name": "Ms. Ariye Eunice Owiny",
+      "role": "Acting Dean of Students",
+      "image": "/media/counsellor-dsc09882.webp",
+      "heading": "",
+      "message": [
+        "Welcome to our university community, where academic excellence, integrity, and holistic development are at the heart of everything we do. As Acting Dean of Students, I encourage every student to embrace the opportunities available for learning, leadership, innovation, and personal growth.",
+        "University life is a unique journey that shapes not only your career but also your character. I urge you to uphold discipline, respect for others, and commitment to the values of our institution. Participate actively in academic, spiritual, social, and co-curricular activities, and work closely with your student leaders and staff to create a vibrant and supportive campus environment.",
+        "My office remains committed to your welfare, guidance, and success. Together, let us build a community that inspires excellence and prepares responsible citizens for service to society."
+      ],
+      "signOff": ""
+    },
+    "commitments": [
+      {
+        "title": "Academic Excellence",
+        "text": "Students are encouraged to pursue learning with focus and commitment while using the opportunities available across the University."
+      },
+      {
+        "title": "Integrity",
+        "text": "University life calls for discipline, respect for others, and commitment to the values of the institution."
+      },
+      {
+        "title": "Holistic Development",
+        "text": "Growth at KCU includes leadership, innovation, spirituality, social engagement, co-curricular participation, and personal development."
+      }
+    ],
+    "studentActions": [
+      "Embrace learning, leadership, innovation, and personal growth opportunities.",
+      "Uphold discipline, respect for others, and institutional values.",
+      "Participate actively in academic, spiritual, social, and co-curricular activities.",
+      "Work closely with student leaders and staff to strengthen a supportive campus environment."
+    ],
+    "officeAreas": [
+      "Student welfare",
+      "Guidance",
+      "Success",
+      "Supportive campus life",
+      "Responsible citizenship",
+      "Service to society"
+    ]
+  },
+  "counselling": {
+    "intro": "The KCU Counselling and Guidance Programme supports students and staff through academic pressure, psychosocial wellbeing, university transition, and personal development.",
+    "message": {
+      "name": "Ms. Ariye Eunice Owiny",
+      "role": "Counselling and Guidance Programme",
+      "image": "/media/counsellor-dsc09882.webp",
+      "heading": "",
+      "message": [
+        "University campus life can be exciting and challenging at the same time. It is all part of the journey into the future we all aspire to have. The Counselling and Guidance Programme exists to ensure a smooth transition for every student and staff member, helping them achieve the prime purpose of being here: academic success, professional growth, and personal development. You are not alone, and it is human to feel this way. A problem shared is a problem halved. Break the silence and engage your Counselor through individual counselling, group counselling, and referrals."
+      ],
+      "signOff": ""
+    },
+    "vision": "To become a Centre of Excellence in providing comprehensive, proactive, and timely counselling services that empower staff and students to thrive in their personal, academic, and professional lives.",
+    "mission": "To promote the holistic wellbeing of staff and students by offering accessible, confidential, non-discriminatory, and culturally sensitive counselling services that foster psychosocial wellness, academic success, and professional growth.",
+    "values": [
+      "Confidentiality",
+      "Non-discrimination",
+      "Empathy",
+      "Strict adherence to professional ethics"
+    ],
+    "channels": [
+      "Individual counselling",
+      "Group counselling",
+      "Referrals"
+    ],
+    "concernAreas": [
+      {
+        "title": "Academic Pressures",
+        "summary": "Support for students managing academic expectations, performance demands, deadlines, and future career uncertainty.",
+        "items": [
+          "Career choice conflicts.",
+          "Performance and assessment demands, including fear of failure.",
+          "Anxiety around exams and oral presentations.",
+          "Concern about meeting personal goals.",
+          "Course workload and time management worries.",
+          "Inadequate sleep due to coursework deadlines.",
+          "Competition with students in other universities.",
+          "Critique from supervisors, mentors, and lecturers.",
+          "Fear of failure to graduate.",
+          "Work and employment uncertainties."
+        ]
+      },
+      {
+        "title": "Psychosocial Pressures",
+        "summary": "Care for personal, social, emotional, family, identity, grief, and relationship concerns that affect wellbeing.",
+        "items": [
+          "Relationship and family hurdles, including betrayal, domestic violence, emotional neglect, physical neglect, sexual harassment, and violence.",
+          "Peer pressure.",
+          "Identity dilemmas, low self-esteem, poor interpersonal relationships, and lack of confidence.",
+          "Transition from parental supervision to independent adult decision making.",
+          "Navigating new social environments and finding support networks.",
+          "Dress code and multiple value systems.",
+          "Emotional drain due to terminal ailments.",
+          "Loss of loved ones and management of grieving processes.",
+          "Guilty feelings after poor relational or financial decisions and feeling overwhelmed."
+        ]
+      }
+    ],
+    "location": "Wellness Centre",
+    "days": "Monday to Friday",
+    "time": "10:00am - 5:00pm",
+    "closing": "Your Mental Health Is Your Wealth"
+  },
+  "graduation": {
+    "intro": "Notices, clearance guidance, fees, ceremony preparation, and graduation day information for KCU graduands.",
+    "eligibility": "Prospective graduands should confirm academic eligibility, complete all clearance stages, settle outstanding balances, and verify their details with the Academic Registrar before the published deadline.",
+    "clearanceText": "Use the clearance form to confirm that every responsible office has cleared you for graduation. Submit the completed form with proof of payment where required.",
+    "clearanceOffices": [
+      "Academic Department",
+      "Library",
+      "Finance Office",
+      "ICT Office",
+      "Dean of Students",
+      "Academic Registrar"
+    ],
+    "clearanceForm": "/documents/graduation-clearance-form.pdf",
+    "fees": [
+      {
+        "label": "Graduation fee",
+        "value": "USD 300",
+        "covers": "Ceremony Gown, Graduation Booklet, Venue Arrangements, and Academic Procession Support."
+      }
+    ],
+    "listTitle": "Tentative Graduation List",
+    "listText": "Prospective graduands can review the tentative list, confirm their names and programmes, and report corrections before the final list is published.",
+    "listNote": "For name, programme, or clearance corrections, please contact the Academic Registrar's office.",
+    "listFile": "/documents/graduation-notice.pdf",
+    "checklist": [
+      "Confirm that all tuition and functional fees are fully paid.",
+      "Complete academic, library, finance, ICT, and student affairs clearance.",
+      "Submit the completed clearance form to the Academic Registrar's office.",
+      "Verify spelling and order of names for the graduation booklet and certificate.",
+      "Pay graduation-related fees and keep proof of payment.",
+      "Pick up graduation regalia during the official collection window."
+    ],
+    "guidelines": [
+      "Graduands should arrive early enough for registration, robing, and procession formation.",
+      "Only cleared graduands will be included in the final graduation list.",
+      "Graduation gowns must be returned in good condition within the communicated deadline.",
+      "Guests should follow campus security, seating, photography, and procession instructions.",
+      "Graduands should dress formally and observe the ceremony programme throughout the event."
+    ]
+  }
 }

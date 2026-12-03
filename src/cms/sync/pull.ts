@@ -22,8 +22,16 @@ const tel = (phone: string | null | undefined) => (phone ? `tel:${phone.split("Â
 const name = (p: any) => (p && typeof p === "object" ? p.name : undefined);
 const slugOf = (d: any) => (d && typeof d === "object" ? d.slug : undefined);
 
-/** A person as the site's Person type: { name, role, image? }. */
-const personOut = (p: any, role?: string | null) => ({ name: p?.name, role: role ?? p?.role, image: src(p?.photo) });
+/** Text typed in a textarea as paragraphs: a blank line starts a new one. */
+const paras = (t: string | null | undefined): string[] =>
+  t ? t.split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, " ").trim()).filter(Boolean) : [];
+/** A person as the site's Person type: { name, role, image?, bio? }. */
+const personOut = (p: any, role?: string | null) => ({ name: p?.name, role: role ?? p?.role, image: src(p?.photo), bio: optList(paras(p?.bio)) });
+/** A signed message (see messageGroup in src/globals/Pages.ts); undefined when it has no text. */
+const messageOut = (m: any) =>
+  m?.message
+    ? { name: name(m.person) ?? "", role: m.role || m.person?.role || "", image: src(m.person?.photo), heading: m.heading ?? "", message: paras(m.message), signOff: m.signOff ?? "" }
+    : undefined;
 const cards = (v: any[] | null | undefined) => (v ?? []).map(({ title, text }) => ({ title, text: text ?? "" }));
 const strip = (v: any): any => JSON.parse(JSON.stringify(v));
 
@@ -306,6 +314,11 @@ export async function buildSnapshot(payload: Payload): Promise<Record<string, st
     guildLeaders: roleList(leadership.guildLeaders),
     guildCabinet: roleList(leadership.guildCabinet),
     qaTeam: roleList(leadership.qaTeam),
+    qualityAssurance: {
+      intro: leadership.qualityAssurance?.intro ?? "",
+      message: messageOut(leadership.qualityAssurance?.message),
+      functions: cards(leadership.qualityAssurance?.functions),
+    },
   };
 
   const newsletters = await Promise.all(
@@ -334,6 +347,12 @@ export async function buildSnapshot(payload: Payload): Promise<Record<string, st
     latestGraduation: { name: g.name ?? "", date: g.date ?? "", graduates: g.graduates ?? "", doctors: g.doctors ?? "", countries: g.countries ?? [], slug: slugOf(g.story) ?? "" },
     achievementSlugs: (about.achievementStories ?? []).map(slugOf).filter(Boolean),
     joinSteps: cards(admissions.joinSteps),
+    fees: {
+      intro: admissions.feesIntro ?? "",
+      info: admissions.feesInfo ?? "",
+      responsibilities: texts(admissions.feeResponsibilities),
+      categories: texts(admissions.feeCategories),
+    },
   };
 
   files.outcomes = {
@@ -363,6 +382,12 @@ export async function buildSnapshot(payload: Payload): Promise<Record<string, st
       poster: src(tour.poster) ?? "",
       duration: tour.duration ?? "",
     },
+    guild: {
+      intro: studentLife.guild?.intro ?? "",
+      about: paras(studentLife.guild?.about),
+      areas: texts(studentLife.guild?.areas),
+      message: messageOut(studentLife.guild?.message),
+    },
   };
 
   files.audiences = {
@@ -376,8 +401,50 @@ export async function buildSnapshot(payload: Payload): Promise<Record<string, st
       librarian: personOut(library.librarian?.person, library.librarian?.role),
       hours: (library.hours ?? []).map(({ days, time }: any) => ({ days, time })),
       services: cards(library.services),
+      welcome: paras(library.welcome),
+      theme: library.theme ?? "",
+      vision: library.vision ?? "",
+      mission: library.mission ?? "",
+      values: cards(library.values),
+      eResourceSteps: texts(library.eResourceSteps),
+      rules: texts(library.rules),
+      faqs: (library.faqs ?? []).map(({ q, a }: any) => ({ q, a })),
     },
     strategicPriorities: cards(leadership.strategicPriorities),
+    deanOfStudents: {
+      intro: studentsParents.deanOfStudents?.intro ?? "",
+      message: messageOut(studentsParents.deanOfStudents?.message),
+      commitments: cards(studentsParents.deanOfStudents?.commitments),
+      studentActions: texts(studentsParents.deanOfStudents?.studentActions),
+      officeAreas: texts(studentsParents.deanOfStudents?.officeAreas),
+    },
+    counselling: (({ counselling: c = {} }: any) => ({
+      intro: c.intro ?? "",
+      message: messageOut(c.message),
+      vision: c.vision ?? "",
+      mission: c.mission ?? "",
+      values: texts(c.values),
+      channels: texts(c.channels),
+      concernAreas: (c.concernAreas ?? []).map((a: any) => ({ title: a.title, summary: a.summary ?? "", items: texts(a.items) })),
+      location: c.location ?? "",
+      days: c.days ?? "",
+      time: c.time ?? "",
+      closing: c.closing ?? "",
+    }))(studentsParents),
+    graduation: (({ graduation: g = {} }: any) => ({
+      intro: g.intro ?? "",
+      eligibility: g.eligibility ?? "",
+      clearanceText: g.clearanceText ?? "",
+      clearanceOffices: texts(g.clearanceOffices),
+      clearanceForm: src(g.clearanceForm) ?? "",
+      fees: (g.fees ?? []).map(({ label, value, covers }: any) => ({ label, value, covers: covers ?? "" })),
+      listTitle: g.listTitle ?? "",
+      listText: g.listText ?? "",
+      listNote: g.listNote ?? "",
+      listFile: src(g.listFile) ?? "",
+      checklist: texts(g.checklist),
+      guidelines: texts(g.guidelines),
+    }))(studentsParents),
   };
 
   files.research = {
@@ -399,7 +466,7 @@ export async function buildSnapshot(payload: Payload): Promise<Record<string, st
       graduates: alumniPage.graduates ?? "",
       ceremonies: alumniPage.ceremonies ?? "",
       benefits: cards(alumniPage.benefits),
-      spotlight: (alumniPage.spotlight ?? []).map((s: any) => ({ name: s.name, programme: s.programme, now: s.now ?? "", quote: s.quote ?? "", sample: s.sample ? true : undefined })),
+      spotlight: (alumniPage.spotlight ?? []).map((s: any) => ({ name: s.name, programme: s.programme ?? "", now: s.now ?? "", quote: s.quote ?? "", image: src(s.photo), sample: s.sample ? true : undefined })),
     },
   };
 

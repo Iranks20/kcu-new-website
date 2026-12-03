@@ -136,11 +136,13 @@
     }
   ],
   "requiredDocuments": [
-    "Photocopies of academic documents (UCE, UACE, diploma or degree transcripts)",
-    "Photocopy of National ID or passport",
-    "Two recent passport-size photographs",
-    "Equated results from UNEB / NCHE for foreign qualifications",
-    "Evidence of English proficiency (where English was not the medium of instruction)"
+    "Photocopies of academic documents.",
+    "Photocopy of National ID.",
+    "Photocopy of Birth certificate.",
+    "Application fee of UGX 100,000.",
+    "Applicants whose first language or medium of instruction is not English may be required to provide evidence of English language competence.",
+    "UCE and UACE documents should be equated by UNEB where required.",
+    "Diploma and certificate documents should be equated by the Uganda National Council for Higher Education where required."
   ],
   "admissionFaqs": [
     {
@@ -265,5 +267,21 @@
       "title": "Get your offer",
       "text": "Most applicants receive an admission letter by email within two weeks."
     }
-  ]
+  ],
+  "fees": {
+    "intro": "KCU is committed to fair, transparent fee information, with detailed payment arrangements shared with admitted students through their admission documentation.",
+    "info": "Fees are approved by the University Council and may be reviewed from time to time. Tuition fees may differ by programme, reflecting the resources required to deliver each course of study.",
+    "responsibilities": [
+      "Students must enroll for each successive semester or relevant part of the course within the required registration period.",
+      "Students remain legally responsible for payment of tuition fees, whether or not they have a sponsor.",
+      "Students who do not complete enrollment by the deadline may be withdrawn from their course."
+    ],
+    "categories": [
+      "Tuition fees",
+      "Registration fees",
+      "Examination fees",
+      "Library fees",
+      "ICT and identity card fees"
+    ]
+  }
 }

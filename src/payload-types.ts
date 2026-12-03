@@ -1733,6 +1733,28 @@ export interface Leadership {
         id?: string | null;
       }[]
     | null;
+  /**
+   * The page at /about/quality-assurance.
+   */
+  qualityAssurance?: {
+    intro?: string | null;
+    message?: {
+      person?: (number | null) | Person;
+      role?: string | null;
+      heading?: string | null;
+      /**
+       * Leave a blank line between paragraphs.
+       */
+      message?: string | null;
+    };
+    functions?:
+      | {
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1804,6 +1826,20 @@ export interface Admission {
         }[]
       | null;
   };
+  feesIntro?: string | null;
+  feesInfo?: string | null;
+  feeResponsibilities?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  feeCategories?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   funding?:
     | {
         title: string;
@@ -1888,6 +1924,32 @@ export interface StudentLife {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Shown with the Guild leaders on the Campus life page. The leaders themselves are under Leadership & governance → Guild.
+   */
+  guild?: {
+    intro?: string | null;
+    /**
+     * Who the Guild is and its mission. Leave a blank line between paragraphs.
+     */
+    about?: string | null;
+    areas?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    message?: {
+      person?: (number | null) | Person;
+      role?: string | null;
+      heading?: string | null;
+      /**
+       * Leave a blank line between paragraphs.
+       */
+      message?: string | null;
+      signOff?: string | null;
+    };
+  };
   campusTour?: {
     title?: string | null;
     caption?: string | null;
@@ -1962,6 +2024,125 @@ export interface StudentsParent {
       }[]
     | null;
   /**
+   * Shown on the Current students page.
+   */
+  deanOfStudents?: {
+    intro?: string | null;
+    message?: {
+      person?: (number | null) | Person;
+      role?: string | null;
+      heading?: string | null;
+      /**
+       * Leave a blank line between paragraphs.
+       */
+      message?: string | null;
+    };
+    commitments?:
+      | {
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    studentActions?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    officeAreas?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The page at /students/counselling.
+   */
+  counselling?: {
+    intro?: string | null;
+    message?: {
+      person?: (number | null) | Person;
+      role?: string | null;
+      heading?: string | null;
+      /**
+       * Leave a blank line between paragraphs.
+       */
+      message?: string | null;
+    };
+    vision?: string | null;
+    mission?: string | null;
+    values?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    channels?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    concernAreas?:
+      | {
+          title: string;
+          summary?: string | null;
+          items?:
+            | {
+                text: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    location?: string | null;
+    days?: string | null;
+    time?: string | null;
+    closing?: string | null;
+  };
+  /**
+   * The page at /students/graduation. The latest ceremony's facts are under About the University.
+   */
+  graduation?: {
+    intro?: string | null;
+    eligibility?: string | null;
+    clearanceText?: string | null;
+    clearanceOffices?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    clearanceForm?: (number | null) | Media;
+    fees?:
+      | {
+          label: string;
+          value: string;
+          covers?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    listTitle?: string | null;
+    listText?: string | null;
+    listNote?: string | null;
+    listFile?: (number | null) | Media;
+    checklist?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    guidelines?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
    * Ticked for placeholder content drafted for the presentation. Untick once the responsible office has confirmed it.
    */
   needsReview?: boolean | null;
@@ -1989,6 +2170,39 @@ export interface Library {
     | {
         title: string;
         text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave a blank line between paragraphs.
+   */
+  welcome?: string | null;
+  theme?: string | null;
+  vision?: string | null;
+  mission?: string | null;
+  values?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  eResourceSteps?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  rules?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        q: string;
+        a: string;
         id?: string | null;
       }[]
     | null;
@@ -2085,11 +2299,12 @@ export interface AlumniPage {
         /**
          * e.g. MBChB, 2023
          */
-        programme: string;
+        programme?: string | null;
         /**
          * Current job
          */
         now?: string | null;
+        photo?: (number | null) | Media;
         quote?: string | null;
         sample?: boolean | null;
         id?: string | null;
@@ -2488,6 +2703,26 @@ export interface LeadershipSelect<T extends boolean = true> {
         role?: T;
         id?: T;
       };
+  qualityAssurance?:
+    | T
+    | {
+        intro?: T;
+        message?:
+          | T
+          | {
+              person?: T;
+              role?: T;
+              heading?: T;
+              message?: T;
+            };
+        functions?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -2554,6 +2789,20 @@ export interface AdmissionsSelect<T extends boolean = true> {
               text?: T;
               id?: T;
             };
+      };
+  feesIntro?: T;
+  feesInfo?: T;
+  feeResponsibilities?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  feeCategories?:
+    | T
+    | {
+        text?: T;
+        id?: T;
       };
   funding?:
     | T
@@ -2631,6 +2880,27 @@ export interface StudentLifeSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  guild?:
+    | T
+    | {
+        intro?: T;
+        about?: T;
+        areas?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        message?:
+          | T
+          | {
+              person?: T;
+              role?: T;
+              heading?: T;
+              message?: T;
+              signOff?: T;
+            };
+      };
   campusTour?:
     | T
     | {
@@ -2695,6 +2965,120 @@ export interface StudentsParentsSelect<T extends boolean = true> {
         a?: T;
         id?: T;
       };
+  deanOfStudents?:
+    | T
+    | {
+        intro?: T;
+        message?:
+          | T
+          | {
+              person?: T;
+              role?: T;
+              heading?: T;
+              message?: T;
+            };
+        commitments?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+        studentActions?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        officeAreas?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
+  counselling?:
+    | T
+    | {
+        intro?: T;
+        message?:
+          | T
+          | {
+              person?: T;
+              role?: T;
+              heading?: T;
+              message?: T;
+            };
+        vision?: T;
+        mission?: T;
+        values?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        channels?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        concernAreas?:
+          | T
+          | {
+              title?: T;
+              summary?: T;
+              items?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        location?: T;
+        days?: T;
+        time?: T;
+        closing?: T;
+      };
+  graduation?:
+    | T
+    | {
+        intro?: T;
+        eligibility?: T;
+        clearanceText?: T;
+        clearanceOffices?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        clearanceForm?: T;
+        fees?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              covers?: T;
+              id?: T;
+            };
+        listTitle?: T;
+        listText?: T;
+        listNote?: T;
+        listFile?: T;
+        checklist?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        guidelines?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+      };
   needsReview?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2723,6 +3107,36 @@ export interface LibrarySelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        id?: T;
+      };
+  welcome?: T;
+  theme?: T;
+  vision?: T;
+  mission?: T;
+  values?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  eResourceSteps?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  rules?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        q?: T;
+        a?: T;
         id?: T;
       };
   needsReview?: T;
@@ -2808,6 +3222,7 @@ export interface AlumniPageSelect<T extends boolean = true> {
         name?: T;
         programme?: T;
         now?: T;
+        photo?: T;
         quote?: T;
         sample?: T;
         id?: T;

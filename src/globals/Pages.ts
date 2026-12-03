@@ -23,6 +23,25 @@ const personWithRole = (name: string, label: string): Field => ({
 
 const tab = (label: string, fields: Field[]) => ({ label, fields });
 
+/** A signed message on a page: who it is from, their role, and the text. */
+const messageGroup = (name: string, label: string, extra: Field[] = []): Field => ({
+  name,
+  label,
+  type: "group",
+  fields: [
+    {
+      type: "row",
+      fields: [
+        { name: "person", label: "From", type: "relationship", relationTo: "people" },
+        { name: "role", type: "text" },
+      ],
+    },
+    { name: "heading", type: "text" },
+    { name: "message", type: "textarea", admin: { description: "Leave a blank line between paragraphs." } },
+    ...extra,
+  ],
+});
+
 export const Homepage: GlobalConfig = {
   slug: "homepage",
   label: "Homepage",
@@ -192,7 +211,20 @@ export const Leadership: GlobalConfig = {
         tab("Management", [personRoleList("management", "University management")]),
         tab("Trustees & council", [personRoleList("trustees", "Board of Trustees"), personRoleList("council", "University Council")]),
         tab("Guild", [personRoleList("guildLeaders", "Guild leaders"), personRoleList("guildCabinet", "Guild cabinet")]),
-        tab("Quality assurance", [personRoleList("qaTeam", "Quality assurance team")]),
+        tab("Quality assurance", [
+          personRoleList("qaTeam", "Quality assurance team"),
+          {
+            name: "qualityAssurance",
+            label: "Quality Assurance page",
+            type: "group",
+            admin: { description: "The page at /about/quality-assurance." },
+            fields: [
+              { name: "intro", type: "textarea" },
+              messageGroup("message", "Welcome message"),
+              cardList("functions", "What the directorate does"),
+            ],
+          },
+        ]),
       ],
     },
   ],
@@ -248,6 +280,12 @@ export const Admissions: GlobalConfig = {
               textList("certificate", "Professional certificate"),
             ],
           },
+        ]),
+        tab("Fees", [
+          { name: "feesIntro", label: "Introduction", type: "textarea" },
+          { name: "feesInfo", label: "How fees are set", type: "textarea" },
+          textList("feeResponsibilities", "Student responsibilities"),
+          textList("feeCategories", "Fee categories"),
         ]),
         tab("Funding & FAQs", [cardList("funding", "Funding options", [{ name: "href", label: "Link", type: "text" }]), faqList("faqs", "Admission FAQs")]),
       ],
@@ -335,6 +373,19 @@ export const StudentLife: GlobalConfig = {
           },
         ]),
         tab("Support", [cardList("supportServices", "Support services")]),
+        tab("Student Guild", [
+          {
+            name: "guild",
+            type: "group",
+            admin: { description: "Shown with the Guild leaders on the Campus life page. The leaders themselves are under Leadership & governance → Guild." },
+            fields: [
+              { name: "intro", type: "textarea" },
+              { name: "about", type: "textarea", admin: { description: "Who the Guild is and its mission. Leave a blank line between paragraphs." } },
+              textList("areas", "Key areas of work"),
+              messageGroup("message", "Message from the Guild President", [{ name: "signOff", label: "Sign-off", type: "text" }]),
+            ],
+          },
+        ]),
         tab("Campus video", [
           {
             name: "campusTour",
@@ -381,6 +432,94 @@ export const StudentsParents: GlobalConfig = {
           cardList("studentSupport", "Support"),
         ]),
         tab("Parents & sponsors", [cardList("parentReasons", "Why parents choose KCU"), faqList("parentFaqs", "Parent FAQs")]),
+        tab("Dean of Students", [
+          {
+            name: "deanOfStudents",
+            type: "group",
+            admin: { description: "Shown on the Current students page." },
+            fields: [
+              { name: "intro", type: "textarea" },
+              messageGroup("message", "Message from the Dean"),
+              cardList("commitments", "Commitments"),
+              textList("studentActions", "What the Dean asks of students"),
+              textList("officeAreas", "The office supports"),
+            ],
+          },
+        ]),
+        tab("Counselling", [
+          {
+            name: "counselling",
+            type: "group",
+            admin: { description: "The page at /students/counselling." },
+            fields: [
+              { name: "intro", type: "textarea" },
+              messageGroup("message", "Message from the counsellor"),
+              {
+                type: "row",
+                fields: [
+                  { name: "vision", type: "textarea" },
+                  { name: "mission", type: "textarea" },
+                ],
+              },
+              textList("values", "Values"),
+              textList("channels", "Ways to get help"),
+              {
+                name: "concernAreas",
+                label: "What counselling can help with",
+                type: "array",
+                admin: { initCollapsed: true },
+                fields: [
+                  { name: "title", type: "text", required: true },
+                  { name: "summary", type: "textarea" },
+                  textList("items", "Examples"),
+                ],
+              },
+              {
+                type: "row",
+                fields: [
+                  { name: "location", type: "text" },
+                  { name: "days", type: "text" },
+                  { name: "time", type: "text" },
+                ],
+              },
+              { name: "closing", label: "Closing line", type: "text" },
+            ],
+          },
+        ]),
+        tab("Graduation", [
+          {
+            name: "graduation",
+            type: "group",
+            admin: { description: "The page at /students/graduation. The latest ceremony's facts are under About the University." },
+            fields: [
+              { name: "intro", type: "textarea" },
+              { name: "eligibility", type: "textarea" },
+              { name: "clearanceText", label: "Clearance", type: "textarea" },
+              textList("clearanceOffices", "Offices that clear graduands"),
+              { name: "clearanceForm", label: "Clearance form (PDF)", type: "upload", relationTo: "media" },
+              {
+                name: "fees",
+                type: "array",
+                fields: [
+                  {
+                    type: "row",
+                    fields: [
+                      { name: "label", type: "text", required: true },
+                      { name: "value", label: "Amount", type: "text", required: true },
+                    ],
+                  },
+                  { name: "covers", label: "What it covers", type: "textarea" },
+                ],
+              },
+              { name: "listTitle", label: "Graduation list title", type: "text" },
+              { name: "listText", label: "Graduation list text", type: "textarea" },
+              { name: "listNote", label: "Graduation list note", type: "text" },
+              { name: "listFile", label: "Graduation list (PDF)", type: "upload", relationTo: "media" },
+              textList("checklist", "Before graduation"),
+              textList("guidelines", "On graduation day"),
+            ],
+          },
+        ]),
       ],
     },
     needsReviewField,
@@ -409,6 +548,19 @@ export const Library: GlobalConfig = {
       ],
     },
     cardList("services", "Services"),
+    { name: "welcome", label: "Welcome from the Librarian", type: "textarea", admin: { description: "Leave a blank line between paragraphs." } },
+    { name: "theme", type: "text" },
+    {
+      type: "row",
+      fields: [
+        { name: "vision", type: "textarea" },
+        { name: "mission", type: "textarea" },
+      ],
+    },
+    cardList("values", "Values"),
+    textList("eResourceSteps", "How to use e-resources"),
+    textList("rules", "Library rules"),
+    faqList("faqs", "Library FAQs"),
     needsReviewField,
   ],
 };
@@ -474,10 +626,11 @@ export const AlumniPage: GlobalConfig = {
           type: "row",
           fields: [
             { name: "name", type: "text", required: true },
-            { name: "programme", type: "text", required: true, admin: { description: "e.g. MBChB, 2023" } },
+            { name: "programme", type: "text", admin: { description: "e.g. MBChB, 2023" } },
           ],
         },
         { name: "now", label: "Now", type: "text", admin: { description: "Current job" } },
+        imageField("photo"),
         { name: "quote", type: "textarea" },
         { name: "sample", label: "Illustrative (fictional)", type: "checkbox", defaultValue: false },
       ],
