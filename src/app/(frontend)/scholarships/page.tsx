@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, Award, CalendarClock, CheckCircle2 } from "lucide-react";
@@ -7,7 +8,7 @@ import { scholarships } from "@/content/opportunities";
 import { programmes } from "@/content/programmes";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/scholarships" },
+  alternates: { canonical: "/scholarships", types: feedAlternate },
   title: "Scholarships & Funding",
   description: "Scholarships, merit awards, HESFB student loans and instalment plans at King Ceasor University.",
 };

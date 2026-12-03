@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -17,7 +18,7 @@ import { intakes } from "@/content/university";
 import { site } from "@/content/site";
 import { asset, formatDate } from "@/lib/utils";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = { alternates: { canonical: "/", types: feedAlternate } };
 
 /** Each school's headline, from the former homepage slides. */
 const schoolHeadlines: Record<string, string> = {

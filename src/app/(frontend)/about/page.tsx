@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Compass, Eye } from "lucide-react";
@@ -11,7 +12,7 @@ import { RecognitionStrip } from "@/components/outcomes";
 import { PhotoBand } from "@/components/photo-band";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about", types: feedAlternate },
   title: "About KCU",
   description: "The story, mission, values and leadership of King Ceasor University, a chartered university in Kampala, Uganda.",
 };

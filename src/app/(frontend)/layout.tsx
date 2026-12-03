@@ -7,7 +7,8 @@ import { MobileApplyBar } from "@/components/mobile-apply-bar";
 import { ChatAssistant } from "@/components/assistant/chat-assistant";
 import { site } from "@/content/site";
 import { JsonLd } from "@/components/json-ld";
-import { universityJsonLd } from "@/lib/structured-data";
+import { universityJsonLd, websiteJsonLd } from "@/lib/structured-data";
+import { feedAlternate } from "@/lib/seo";
 import "./globals.css";
 
 const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -23,7 +24,11 @@ export const metadata: Metadata = {
     locale: "en_UG",
     images: [{ url: "/images/kcu-2026/graduates-best-of-best.webp", alt: "KCU graduates" }],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: { card: "summary_large_image", site: "@KingCeasorUni" },
+  applicationName: site.name,
+  // Lets search engines show large image previews and full snippets (Google Discover needs large images).
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  alternates: { types: feedAlternate },
 };
 
 export const viewport: Viewport = {
@@ -35,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${heading.variable}`}>
       <body>
         <JsonLd data={universityJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow-lift">
           Skip to content
         </a>

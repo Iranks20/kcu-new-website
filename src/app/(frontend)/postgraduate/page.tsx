@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Clock, GraduationCap, MonitorSmartphone } from "lucide-react";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
@@ -5,7 +6,7 @@ import { SimpleForm } from "@/components/simple-form";
 import { postgraduate } from "@/content/opportunities";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/postgraduate" },
+  alternates: { canonical: "/postgraduate", types: feedAlternate },
   title: "Postgraduate Study",
   description: "Master's and postgraduate diploma programmes in development at King Ceasor University. Register your interest.",
 };

@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 // PLACEHOLDER: the arrival and student pass steps should be confirmed with the Dean of Students before launch.
 
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import { latestGraduation } from "@/content/university";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/international" },
+  alternates: { canonical: "/international", types: feedAlternate },
   title: "International Students",
   description: "Study at King Ceasor University in Kampala as an international student: fees in US dollars, entry requirements, student pass guidance and accommodation.",
 };

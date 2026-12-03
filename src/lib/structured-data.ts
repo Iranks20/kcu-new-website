@@ -33,6 +33,19 @@ export function universityJsonLd() {
   };
 }
 
+/** Tells search engines the site's name (shown above results) and who publishes it. */
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: site.name,
+    alternateName: [site.shortName, "KCU Uganda"],
+    url: `${site.url}/`,
+    inLanguage: "en",
+    publisher: universityRef,
+  };
+}
+
 export function courseJsonLd(p: Programme) {
   return {
     "@context": "https://schema.org",

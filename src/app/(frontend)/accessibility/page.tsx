@@ -1,10 +1,11 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/content/site";
 import { SimpleForm } from "@/components/simple-form";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/accessibility" },
+  alternates: { canonical: "/accessibility", types: feedAlternate },
   title: "Accessibility",
   description: "King Ceasor University's commitment to making its website usable by everyone, and how to report a problem.",
 };

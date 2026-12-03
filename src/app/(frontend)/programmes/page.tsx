@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
@@ -7,7 +8,7 @@ import { ProgrammeFinder } from "@/components/programme-finder";
 import { programmes } from "@/content/programmes";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/programmes" },
+  alternates: { canonical: "/programmes", types: feedAlternate },
   title: "Find a Programme",
   description: "Search and compare degrees, diplomas and short courses at King Ceasor University.",
 };

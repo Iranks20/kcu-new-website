@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 // PLACEHOLDER: draft policy for the presentation. It must be reviewed by the University's legal office before launch.
 
 import type { Metadata } from "next";
@@ -5,7 +6,7 @@ import { LegalPage } from "@/components/legal-page";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy", types: feedAlternate },
   title: "Privacy Policy",
   description: "How King Ceasor University collects, uses and protects personal data under Uganda's Data Protection and Privacy Act, 2019.",
 };

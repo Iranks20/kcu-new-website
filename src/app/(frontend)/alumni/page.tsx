@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BookOpen, Briefcase, CalendarHeart, HandHeart, Network, Users } from "lucide-react";
@@ -10,7 +11,7 @@ import { site } from "@/content/site";
 import { asset } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/alumni" },
+  alternates: { canonical: "/alumni", types: feedAlternate },
   title: "Alumni",
   description: "Stay connected with King Ceasor University: join the alumni network, mentor students, attend events and give back.",
 };

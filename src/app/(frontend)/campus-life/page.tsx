@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { BedDouble, HeartHandshake, Library, Users } from "lucide-react";
@@ -14,7 +15,7 @@ import { stories as studentStories } from "@/content/stories";
 import { PhotoBand } from "@/components/photo-band";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/campus-life" },
+  alternates: { canonical: "/campus-life", types: feedAlternate },
   title: "Campus Life",
   description: "Student leadership, clubs, sport, accommodation and support services at King Ceasor University.",
 };

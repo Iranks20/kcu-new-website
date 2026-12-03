@@ -52,6 +52,7 @@ ErrorDocument 404 /404.html
   AddType video/webm .webm
   AddType video/mp4 .mp4
   AddType application/manifest+json .webmanifest
+  AddType image/x-icon .ico
 </IfModule>
 
 <IfModule mod_rewrite.c>
@@ -80,6 +81,12 @@ ${legacyRedirects.map((r) => `  ${rule(r)}`).join("\n")}
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
   Header always set Strict-Transport-Security "max-age=31536000"
 
+  # Next.js page data files (index.txt, __next.*.txt) are for the site's own navigation, not search results.
+  # llms.txt, robots.txt and the rest stay indexable.
+  <FilesMatch "^(index|__next\\..*)\\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+
   # Pages: always check for a newer version, so updates show up straight away.
   <FilesMatch "\\.(html|txt|json|xml)$">
     Header set Cache-Control "no-cache"
@@ -96,10 +103,12 @@ ${legacyRedirects.map((r) => `  ${rule(r)}`).join("\n")}
   ExpiresByType video/mp4 "access plus 30 days"
   ExpiresByType video/webm "access plus 30 days"
   ExpiresByType application/pdf "access plus 7 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType image/vnd.microsoft.icon "access plus 30 days"
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript application/json image/svg+xml application/xml application/rss+xml application/manifest+json image/x-icon
 </IfModule>
 `;
 

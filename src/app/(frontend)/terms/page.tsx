@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 // PLACEHOLDER: draft terms for the presentation. They must be reviewed by the University's legal office before launch.
 
 import type { Metadata } from "next";
@@ -5,7 +6,7 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms", types: feedAlternate },
   title: "Terms of Use",
   description: "The terms that apply when you use the King Ceasor University website.",
 };

@@ -16,12 +16,15 @@ export function seoTitle(title: string): Metadata["title"] {
   return { absolute: `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,:;–-]$/, "")}… | KCU` };
 }
 
+/** The news feed link. Page-level `alternates` replaces the layout's, so each page repeats it with its canonical. */
+export const feedAlternate = { "application/rss+xml": [{ url: "/feed.xml", title: "King Ceasor University news" }] };
+
 /** Metadata for a page: short title, description, canonical URL and share image. */
 export function pageMeta({ title, description, path, image }: { title: string; description?: string; path: string; image?: string }): Metadata {
   return {
     title: seoTitle(title),
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, types: feedAlternate },
     openGraph: { title: title.replace(/\u2060/g, ""), description, url: path, images: [asset(image ?? DEFAULT_IMAGE)] },
   };
 }

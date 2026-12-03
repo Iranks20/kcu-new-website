@@ -1,10 +1,11 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PageHero, Section } from "@/components/ui";
 import { EventsBrowser } from "@/components/events-browser";
 import { events } from "@/content/events";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/events" },
+  alternates: { canonical: "/events", types: feedAlternate },
   title: "Events",
   description: "Open days, public lectures, competitions and ceremonies at King Ceasor University.",
 };

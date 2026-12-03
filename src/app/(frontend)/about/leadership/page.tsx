@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
 import { Biographies } from "@/components/biographies";
@@ -5,7 +6,7 @@ import { PersonCard } from "@/components/cards";
 import { council, management, trustees } from "@/content/people";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/about/leadership" },
+  alternates: { canonical: "/about/leadership", types: feedAlternate },
   title: "Leadership & Governance",
   description: "The Board of Trustees, University Council and management team of King Ceasor University.",
 };

@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { news } from "@/content/news";
 import { asset, formatDate } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/news" },
+  alternates: { canonical: "/news", types: feedAlternate },
   title: "News",
   description: "The latest stories from King Ceasor University: students, research, partnerships and community.",
 };

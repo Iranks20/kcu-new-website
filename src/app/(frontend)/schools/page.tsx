@@ -1,3 +1,4 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { schools } from "@/content/schools";
 import { programmes } from "@/content/programmes";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/schools" },
+  alternates: { canonical: "/schools", types: feedAlternate },
   title: "Our Schools",
   description: "King Ceasor University's three schools: Medicine, Health & Life Sciences; Law & Management Sciences; Science, Computing & Engineering.",
 };

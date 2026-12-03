@@ -1,10 +1,11 @@
+import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { CtaBand, PageHero, Section } from "@/components/ui";
 import { StoryCard } from "@/components/cards";
 import { stories } from "@/content/stories";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/stories" },
+  alternates: { canonical: "/stories", types: feedAlternate },
   title: "Student Stories",
   description: "What it is really like to study at King Ceasor University, from the people living it: medicine, law, nursing, computing and more.",
 };
