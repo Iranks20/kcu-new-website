@@ -1,5 +1,5 @@
 // Starts the admin on cPanel with its database reached through an SSH tunnel.
-//   npm run start:cpanel              (runs: npm run cms:seed:if-empty && npm run start)
+//   npm run start:cpanel              (runs: npm run cms:seed:if-empty & npm run start)
 //   node scripts/with-db-tunnel.mjs "<command>"
 //
 // Why: cPanel's PostgreSQL only accepts connections from the server itself, and Web Apps run the admin
@@ -24,7 +24,9 @@ import net from "node:net";
 import ssh2 from "ssh2";
 
 const env = process.env;
-const command = process.argv.slice(2).join(" ") || "npm run cms:seed:if-empty && npm run start";
+// The import runs alongside the server: a first import takes a few minutes, and cPanel restarts an app that
+// doesn't answer within about a minute. On later starts it finds the content and does nothing.
+const command = process.argv.slice(2).join(" ") || "npm run cms:seed:if-empty & npm run start";
 const log = (msg) => console.log(`[db-tunnel] ${msg}`);
 
 function run() {

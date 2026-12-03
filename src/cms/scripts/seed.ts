@@ -147,10 +147,20 @@ async function main() {
       payload.count({ collection: "news", overrideAccess: true }),
     ]);
     if (schoolCount || newsCount) {
-      console.log("[cms:seed] The database already has content; nothing imported.");
-      return;
+      // The academic calendar is the last thing an import writes. If it is missing and nobody has an account
+      // yet, an earlier import was cut off (for example by a restart), so it is safe to start it again.
+      const [calendar, { totalDocs: userCount }] = await Promise.all([
+        payload.findGlobal({ slug: "academic-calendar", overrideAccess: true }),
+        payload.count({ collection: "users", overrideAccess: true }),
+      ]);
+      if (calendar?.academicYear || userCount) {
+        console.log("[cms:seed] The database already has content; nothing imported.");
+        return;
+      }
+      console.log("[cms:seed] An earlier import did not finish: importing the content snapshot again…");
+    } else {
+      console.log("[cms:seed] Empty database: importing the content snapshot…");
     }
-    console.log("[cms:seed] Empty database: importing the content snapshot…");
   }
 
   console.log("Deleting existing content…");
