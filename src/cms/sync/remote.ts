@@ -18,7 +18,8 @@ export async function fetchRemoteSnapshot(cmsUrl: string, token: string): Promis
   // Collect every uploaded file the content refers to, then download each once.
   const wanted = new Map<string, string>(); // encoded file name -> source URL
   for (const text of Object.values(files)) {
-    for (const [, url, name] of text.matchAll(mediaUrl)) wanted.set(name, url.startsWith("http") ? url : `${base}${url}`);
+    // Always from the admin the snapshot came from (the URLs in it may name its public address).
+    for (const [, , name] of text.matchAll(mediaUrl)) wanted.set(name, `${base}/api/media/file/${name}`);
   }
   fs.mkdirSync(mediaDir, { recursive: true });
   for (const [name, url] of wanted) {

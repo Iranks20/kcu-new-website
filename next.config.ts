@@ -33,7 +33,8 @@ const shared: NextConfig = {
     };
     return webpackConfig;
   },
-  turbopack: { root: path.resolve(dirname) },
+  // TURBOPACK_ROOT: set by scripts/publish-site.mjs, whose build folder links to the admin's node_modules.
+  turbopack: { root: process.env.TURBOPACK_ROOT || path.resolve(dirname) },
 };
 
 const staticConfig: NextConfig = {

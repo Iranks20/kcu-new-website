@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Keeps the website in step with the admin. After content is saved or deleted:
 // - in development, the JSON snapshot is refreshed a moment later, so the local site updates on its own;
-// - in production, the GitHub "Deploy website" workflow is started (GITHUB_DEPLOY_TOKEN, GITHUB_REPO), which
-//   reads the content from /api/site-snapshot, builds the static site and uploads it to cPanel.
+// - in production with SITE_PUBLISH=local (the cPanel admin), scripts/publish-site.mjs builds the static site on
+//   this server and copies it into public_html;
+// - otherwise in production, the GitHub "Deploy website" workflow is started (GITHUB_DEPLOY_TOKEN, GITHUB_REPO),
+//   which reads the content from /api/site-snapshot, builds the static site and uploads it to cPanel.
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, CollectionConfig, GlobalAfterChangeHook, GlobalConfig, Payload, PayloadRequest } from "payload";
 
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -24,9 +26,25 @@ async function sync(payload: Payload, req: PayloadRequest, reason: string) {
     return;
   }
 
+  // Editors often save several things in a row: wait until it has been quiet for 30 seconds, then rebuild once.
+  if (process.env.SITE_PUBLISH === "local") {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      try {
+        const { spawn } = await import("child_process");
+        // Runs on its own; its progress appears in the app log as [publish-site].
+        const child = spawn(process.execPath, ["scripts/publish-site.mjs"], { cwd: process.cwd(), stdio: "inherit", env: process.env });
+        child.on("error", (err) => payload.logger.warn(`[cms] Could not start the website publish: ${String(err)}`));
+        payload.logger.info(`[cms] Publishing the website after ${reason}`);
+      } catch (err) {
+        payload.logger.warn(`[cms] Could not start the website publish: ${String(err)}`);
+      }
+    }, 30_000);
+    return;
+  }
+
   const { GITHUB_DEPLOY_TOKEN: token, GITHUB_REPO: repo, GITHUB_DEPLOY_REF: ref = "main" } = process.env;
   if (!token || !repo) return;
-  // Editors often save several things in a row: wait until it has been quiet for 30 seconds, then rebuild once.
   clearTimeout(timer);
   timer = setTimeout(async () => {
     try {

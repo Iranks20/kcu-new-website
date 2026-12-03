@@ -41,6 +41,10 @@ ErrorDocument 404 /404.html
 <Files ".ftp-deploy-sync-state.json">
   Require all denied
 </Files>
+# Files part-way through an upload (scripts/publish-site.mjs uploads under a temporary name, then renames).
+<FilesMatch "\\.uploading$">
+  Require all denied
+</FilesMatch>
 
 <IfModule mod_mime.c>
   AddType image/webp .webp
