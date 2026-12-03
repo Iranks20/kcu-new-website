@@ -364,7 +364,13 @@ async function main() {
     });
   }
   for (const n of university.newsletters) {
-    await create("newsletters", { title: n.title, file: await media(n.file, n.title), date: toDateValue(monthToIso(n.date)) });
+    // The PDF is required. If it isn't on this machine (they're not in git), skip it; it can be uploaded in the admin.
+    const file = await media(n.file, n.title);
+    if (!file) {
+      console.warn(`  ! skipped newsletter "${n.title}" (no PDF)`);
+      continue;
+    }
+    await create("newsletters", { title: n.title, file, date: toDateValue(monthToIso(n.date)) });
   }
 
   console.log("Pages…");
