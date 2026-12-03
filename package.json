@@ -7,6 +7,7 @@
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "build": "cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
+    "start:cpanel": "node scripts/with-db-tunnel.mjs",
     "build:site": "npm run cms:pull && cross-env SITE_BUILD=static NODE_OPTIONS=\"--no-deprecation --max-old-space-size=4096\" next build && node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-htaccess.mts",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
@@ -31,7 +32,8 @@
     "payload": "3.94.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "sharp": "0.35.5"
+    "sharp": "0.35.5",
+    "ssh2": "1.17.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

@@ -54,3 +54,6 @@ public/newsletter/JUNE Journal 4 v-6.pdf
 # Static website build: files downloaded from the admin, and the upload zip
 /public/cms-media
 /kcu-site.zip
+
+# Local secrets (SSH keys etc.)
+/.secrets
