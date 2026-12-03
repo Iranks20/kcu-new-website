@@ -200,6 +200,13 @@ async function upload(outDir, files, previous) {
       await call((cb) => sftp.unlink(`${dest}/${rel}`, (err) => cb(err && err.code !== 2 ? err : null)));
       delete state[rel];
     }
+    // Folders left empty (e.g. a deleted programme's page) would answer 403 instead of 404, so remove them.
+    // rmdir only succeeds on an empty folder, so anything that still holds files is kept.
+    const emptied = new Set();
+    for (const rel of removed) for (let d = path.posix.dirname(rel); d !== "."; d = path.posix.dirname(d)) emptied.add(d);
+    for (const d of [...emptied].sort((a, b) => b.split("/").length - a.split("/").length)) {
+      await call((cb) => sftp.rmdir(`${dest}/${d}`, () => cb(null)));
+    }
   } finally {
     // Remember what was uploaded even if something failed, so the next publish only sends the rest.
     fs.writeFileSync(stateFile, JSON.stringify({ updatedAt: new Date().toISOString(), files: state }));
