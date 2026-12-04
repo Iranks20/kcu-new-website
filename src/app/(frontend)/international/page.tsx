@@ -92,7 +92,7 @@ export default function InternationalPage() {
       </Section>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className={accommodation.length > 0 ? "grid gap-12 lg:grid-cols-2 lg:gap-16" : "max-w-3xl"}>
           <div>
             <p className="eyebrow mb-3">Documents</p>
             <h2 className="text-3xl sm:text-4xl">What you&apos;ll need</h2>
@@ -111,6 +111,7 @@ export default function InternationalPage() {
               ))}
             </ul>
           </div>
+          {accommodation.length > 0 && (
           <div>
             <p className="eyebrow mb-3">Accommodation</p>
             <h2 className="text-3xl sm:text-4xl">A place to live</h2>
@@ -130,6 +131,7 @@ export default function InternationalPage() {
               ))}
             </ul>
           </div>
+          )}
         </div>
       </Section>
 

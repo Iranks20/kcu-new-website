@@ -58,9 +58,9 @@ export function SiteFooter() {
             </li>
             <li className="flex gap-3">
               <Phone className="mt-1 size-4 shrink-0 text-gold-400" aria-hidden />
-              <span>
-                <a href={site.contact.phoneHref} className="hover:text-white">{site.contact.phone}</a>,{" "}
-                <a href={site.contact.phone2Href} className="hover:text-white">{site.contact.phone2}</a>
+              <span className="flex flex-col gap-1">
+                <a href={site.contact.phoneHref} className="whitespace-nowrap tabular-nums hover:text-white">{site.contact.phone}</a>
+                <a href={site.contact.phone2Href} className="whitespace-nowrap tabular-nums hover:text-white">{site.contact.phone2}</a>
               </span>
             </li>
             <li className="flex gap-3">

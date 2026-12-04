@@ -72,23 +72,7 @@
       "text": "Competency-based education, entrepreneurship and socio-economic development."
     }
   ],
-  "accommodation": [
-    {
-      "name": "Shared room",
-      "price": "UGX 700,000 – 1,000,000",
-      "text": "Two students per room. The most popular option for first-year students."
-    },
-    {
-      "name": "Single room",
-      "price": "UGX 1,200,000 – 1,800,000",
-      "text": "A private room in a vetted partner hostel close to campus."
-    },
-    {
-      "name": "Self-contained studio",
-      "price": "UGX 2,000,000 – 2,800,000",
-      "text": "Own bathroom and kitchenette. Often chosen by international students."
-    }
-  ],
+  "accommodation": [],
   "supportServices": [
     {
       "title": "Counselling & wellbeing",

@@ -282,6 +282,11 @@ export function respond(input: string, flow: Flow | null, ctx: Context): { reply
       chips: ["Help me apply", "Fees"],
     });
 
+  if (has(q, /\b(hostel|hostels|accommodation|room|rooms|stay|housing|residence)\b/) && !accommodation.length)
+    return reply({
+      text: `KCU does not list partner hostels at the moment. For help finding somewhere to stay near campus, contact the Office of the Dean of Students on ${site.contact.phone} or ${site.contact.email}.`,
+      links: [{ label: "Current students", href: "/students" }],
+    });
   if (has(q, /\b(hostel|hostels|accommodation|room|rooms|stay|housing|residence)\b/))
     return reply({
       text: `KCU works with vetted partner hostels near campus (prices per semester):\n${accommodation.map((a) => `- **${a.name}**: ${a.price}`).join("\n")}\n\nThe Dean of Students' office helps new and international students find a room.`,

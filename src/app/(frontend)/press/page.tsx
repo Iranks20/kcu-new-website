@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Download, Mail, Phone } from "lucide-react";
 import { CtaBand, PageHero, Section, SectionHeading, TextLink } from "@/components/ui";
 import { NewsCard } from "@/components/cards";
-import { brandAssets, brandColours, factSheet, pressContact } from "@/content/outcomes";
+import { factSheet, pressContact } from "@/content/outcomes";
 import { news } from "@/content/news";
 import { newsletters } from "@/content/university";
 import { site } from "@/content/site";
@@ -71,33 +71,6 @@ export default function PressPage() {
             </div>
           </aside>
         </div>
-      </Section>
-
-      <Section tone="surface" id="brand">
-        <SectionHeading eyebrow="Brand assets" title="Logos and colours" intro="Please use the logos as supplied, without stretching or recolouring, with clear space around them." />
-        <div className="grid gap-5 md:grid-cols-2">
-          {brandAssets.map((b, i) => (
-            <a key={b.href} href={b.href} download className="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-100 transition hover:shadow-lift">
-              <div className={i === 1 ? "relative h-40 bg-primary-900" : "relative h-40 bg-white"}>
-                <Image src={b.href} alt="" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-contain p-8" />
-              </div>
-              <span className="flex items-center justify-between gap-3 border-t border-slate-100 px-5 py-4 font-semibold text-ink">
-                {b.label} <Download className="size-4 text-slate-500 transition group-hover:text-primary-600" aria-hidden />
-              </span>
-            </a>
-          ))}
-        </div>
-        <ul className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {brandColours.map((c) => (
-            <li key={c.hex} className="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-100">
-              <span className="block h-20" style={{ background: c.hex }} />
-              <span className="block px-4 py-3">
-                <span className="block font-semibold text-ink">{c.name}</span>
-                <span className="block font-mono text-sm text-slate-500">{c.hex}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
       </Section>
 
       <Section>

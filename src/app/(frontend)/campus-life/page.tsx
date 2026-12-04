@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { BedDouble, HeartHandshake, Library, Users } from "lucide-react";
 import { Badge, Button, CtaBand, PageHero, Section, SectionHeading, TextLink } from "@/components/ui";
-import { NewsCard, PersonCard, StoryCard } from "@/components/cards";
+import { NewsCard, StoryCard } from "@/components/cards";
+import { PersonBioCard } from "@/components/person-bio-card";
 import { accommodation, clubs, supportServices } from "@/content/campus";
 import { guildCabinet, guildLeaders } from "@/content/people";
 import { guild } from "@/content/campus";
@@ -91,7 +92,7 @@ export default function CampusLifePage() {
         )}
         <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
           {guildLeaders.map((p) => (
-            <PersonCard key={p.name} person={p} />
+            <PersonBioCard key={p.name} person={p} />
           ))}
         </div>
         <details className="group mt-10 rounded-2xl bg-white p-6 shadow-card">
@@ -156,7 +157,8 @@ export default function CampusLifePage() {
         </div>
       </Section>
 
-      {/* Accommodation */}
+      {/* Accommodation: shown only while rooms are listed in the admin (Pages → Campus life → Accommodation). */}
+      {accommodation.length > 0 && (
       <Section tone="surface" id="accommodation">
         <SectionHeading eyebrow="Accommodation" title="A place to call home" intro="KCU works with vetted private hostels within walking distance of campus. Indicative prices per semester." />
         <div className="grid gap-5 md:grid-cols-3">
@@ -170,6 +172,7 @@ export default function CampusLifePage() {
           ))}
         </div>
       </Section>
+      )}
 
       {stories.length > 0 && (
         <Section>

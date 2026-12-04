@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { ShieldCheck } from "lucide-react";
-import { PersonCard } from "@/components/cards";
+import { PersonBioCard } from "@/components/person-bio-card";
 import { MessageBlock } from "@/components/message-block";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
 import { qaTeam, qualityAssurance } from "@/content/people";
@@ -52,7 +52,7 @@ export default function QualityAssurancePage() {
           <SectionHeading eyebrow="Our team" title="Quality assurance team" />
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
             {qaTeam.map((p) => (
-              <PersonCard key={p.name} person={p} />
+              <PersonBioCard key={p.name} person={p} />
             ))}
           </div>
         </Section>

@@ -62,6 +62,13 @@ function StaffCard({ member }: { member: StaffMember }) {
   );
 }
 
+/** "+256 200 911 450 · +256 394 716 326" (as typed in the admin) -> one entry per number. */
+const phoneNumbers = (value: string) =>
+  value
+    .split(/\s*(?:[·•,;/|]|\s-\s|\bor\b)\s*/)
+    .map((n) => n.trim())
+    .filter(Boolean);
+
 export default async function SchoolPage({ params }: PageProps<"/schools/[slug]">) {
   const { slug } = await params;
   const school = getSchool(slug);
@@ -262,7 +269,18 @@ export default async function SchoolPage({ params }: PageProps<"/schools/[slug]"
                 <div>
                   <dt className="text-sm text-slate-500">{c.label}</dt>
                   <dd className="mt-0.5 font-medium text-ink">
-                    {c.href ? (
+                    {c.label === "Phone" ? (
+                      // One number per line, each its own tap-to-call link and never split across lines.
+                      <ul className="space-y-1.5">
+                        {phoneNumbers(c.value).map((n) => (
+                          <li key={n}>
+                            <a href={`tel:${n.replace(/[^\d+]/g, "")}`} className="whitespace-nowrap tabular-nums underline-offset-4 hover:text-primary-600 hover:underline">
+                              {n}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : c.href ? (
                       <a href={c.href} className="underline-offset-4 hover:underline">
                         {c.value}
                       </a>

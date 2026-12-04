@@ -1,8 +1,7 @@
 import { feedAlternate } from "@/lib/seo";
 import type { Metadata } from "next";
 import { PageHero, Section, SectionHeading } from "@/components/ui";
-import { Biographies } from "@/components/biographies";
-import { PersonCard } from "@/components/cards";
+import { PersonBioCard } from "@/components/person-bio-card";
 import { council, management, trustees } from "@/content/people";
 
 export const metadata: Metadata = {
@@ -42,10 +41,9 @@ export default function LeadershipPage() {
           <SectionHeading eyebrow={g.eyebrow} title={g.title} intro={g.intro} />
           <div className="grid grid-cols-2 gap-x-5 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
             {g.people.map((p) => (
-              <PersonCard key={`${g.id}-${p.name}`} person={p} />
+              <PersonBioCard key={`${g.id}-${p.name}`} person={p} />
             ))}
           </div>
-          <Biographies people={g.people} />
         </Section>
       ))}
     </>

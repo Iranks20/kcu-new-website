@@ -63,6 +63,7 @@ export default function ParentsPage() {
         </div>
       </Section>
 
+      {accommodation.length > 0 && (
       <Section id="accommodation">
         <SectionHeading eyebrow="Accommodation" title="Where students live" intro="Vetted partner hostels within walking distance of campus. Indicative prices per semester." />
         <ul className="grid gap-5 md:grid-cols-3">
@@ -75,6 +76,7 @@ export default function ParentsPage() {
           ))}
         </ul>
       </Section>
+      )}
 
       <Section tone="surface" id="faqs">
         <div className="grid gap-10 lg:grid-cols-12">
