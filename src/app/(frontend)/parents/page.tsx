@@ -43,7 +43,7 @@ export default function ParentsPage() {
           <div className="lg:col-span-5">
             <p className="eyebrow mb-3">Fees</p>
             <h2 className="text-3xl sm:text-4xl">How to pay fees</h2>
-            <p className="mt-4 text-lg text-slate-600">Every programme&apos;s tuition is published. Instalment plans and HESFB student loans are available for eligible students.</p>
+            <p className="mt-4 text-lg text-slate-600">Every programme&apos;s tuition is published. HESFB student loans are available for eligible students.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/admissions#calculator">Estimate the total cost</Button>
               <Button href="/scholarships" variant="outline" icon={false}>Scholarships & loans</Button>

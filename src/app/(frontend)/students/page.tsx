@@ -78,6 +78,7 @@ export default function StudentsPage() {
                 <span className="inline-flex shrink-0 text-primary-600"><CalendarDays className="size-5" aria-hidden /></span>
                 <h2 className="text-xl">Coming up</h2>
               </div>
+              {upcoming.length === 0 && <p className="mt-5 text-[0.9375rem] text-slate-600">Key dates will appear here once the official academic calendar is published by the Office of the Academic Registrar.</p>}
               <ol className="mt-5 divide-y divide-slate-100">
                 {upcoming.map((i) => (
                   <li key={i.title + i.start} className="flex gap-4 py-3.5">
@@ -86,7 +87,7 @@ export default function StudentsPage() {
                   </li>
                 ))}
               </ol>
-              <TextLink href="/academic-calendar" className="mt-4">Full academic calendar</TextLink>
+              {calendarTerms.length > 0 && <TextLink href="/academic-calendar" className="mt-4">Full academic calendar</TextLink>}
             </div>
           </aside>
         </div>
@@ -97,7 +98,7 @@ export default function StudentsPage() {
           <div className="lg:col-span-5">
             <span className="inline-flex shrink-0 text-primary-600"><CreditCard className="size-6" aria-hidden /></span>
             <h2 className="mt-5 text-3xl sm:text-4xl">Paying your fees</h2>
-            <p className="mt-4 text-lg text-slate-600">Pay at least the minimum required before registration. Instalment plans can be agreed with the Finance Office.</p>
+            <p className="mt-4 text-lg text-slate-600">Pay your fees before the registration deadline. Contact the Finance Office about payment arrangements.</p>
             <p className="mt-4 text-slate-600">
               Questions about your statement? Call {site.contact.phone} and ask for Finance, {site.contact.hours}.
             </p>

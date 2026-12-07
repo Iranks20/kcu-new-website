@@ -7,6 +7,7 @@ import { news } from "@/content/news";
 import { site } from "@/content/site";
 import { viceChancellor, management } from "@/content/people";
 import { mission, vision, coreValues, intakes, applicationSteps, requiredDocuments, admissionFaqs, accreditations, feesInfo } from "@/content/university";
+import { calendarTerms } from "@/content/calendar";
 
 // Pages end in "/" (trailingSlash); a query string goes after it.
 const url = (path: string) => {
@@ -46,7 +47,7 @@ export function llmsTxt() {
     link("Scholarships and funding", "/scholarships"),
     link("International students", "/international"),
     link("Request information", "/request-information"),
-    link("Academic calendar", "/academic-calendar"),
+    ...(calendarTerms.length ? [link("Academic calendar", "/academic-calendar")] : []),
     "",
     "## The University",
     link("About KCU", "/about"),
@@ -116,7 +117,7 @@ export function llmsFullTxt() {
   }
 
   out.push("## Admissions", "");
-  if (intakes.length) out.push("Intakes:", ...intakes.map((i) => `- ${i.name}: ${i.status}. Applications open ${i.opens}, close ${i.closes}; classes start ${i.starts}.`), "");
+  if (intakes.length) out.push("Intakes:", ...intakes.map((i) => `- ${i.name}: ${[i.status, i.opens && `applications open ${i.opens}`, i.closes && `close ${i.closes}`, i.starts && `classes start ${i.starts}`].filter(Boolean).join(", ")}.`), "");
   if (applicationSteps.length) out.push("How to apply:", ...applicationSteps.map((s, i) => `${i + 1}. ${s.title}: ${one(s.text)}`), "");
   if (requiredDocuments.length) out.push("Documents needed:", ...requiredDocuments.map((d) => `- ${one(d)}`), "");
   if (admissionFaqs.length) out.push("Frequently asked questions:", "", ...admissionFaqs.flatMap((f) => [`Q: ${one(f.q)}`, `A: ${one(f.a)}`, ""]));

@@ -11,58 +11,6 @@
       ],
       "deadline": "Set by HESFB each academic year",
       "href": "https://www.hesfb.go.ug/"
-    },
-    {
-      "title": "Vice Chancellor's Merit Award",
-      "value": "50% tuition, first year",
-      "for": "Top-performing new undergraduates",
-      "criteria": [
-        "Outstanding UACE results (or equivalent)",
-        "Admitted to a full-time degree programme",
-        "Renewable each year with a CGPA of 4.0 or above"
-      ],
-      "deadline": "30 November 2026 for the January 2027 intake"
-    },
-    {
-      "title": "Sports Excellence Award",
-      "value": "25% tuition",
-      "for": "Students who represent KCU in sport",
-      "criteria": [
-        "Proven record at school, district or national level",
-        "Commitment to train and compete for KCU teams",
-        "Good academic standing"
-      ],
-      "deadline": "Rolling, reviewed each semester"
-    },
-    {
-      "title": "Guild Leadership Award",
-      "value": "20% tuition",
-      "for": "Elected Guild leaders",
-      "criteria": [
-        "Serving member of the Guild cabinet or Guild Representative Council",
-        "Good academic and disciplinary standing"
-      ],
-      "deadline": "After each Guild election"
-    },
-    {
-      "title": "Family Discount",
-      "value": "10% tuition",
-      "for": "Siblings studying at KCU at the same time",
-      "criteria": [
-        "Two or more siblings enrolled in the same semester",
-        "Applies to the younger sibling's tuition"
-      ],
-      "deadline": "At registration"
-    },
-    {
-      "title": "Instalment plans & sponsorship",
-      "value": "Flexible payments",
-      "for": "All students",
-      "criteria": [
-        "Pay tuition in agreed instalments each semester",
-        "Sponsor letters provided for employers, families and organisations"
-      ],
-      "deadline": "Agree a plan with the Finance Office at registration"
     }
   ],
   "postgraduate": {

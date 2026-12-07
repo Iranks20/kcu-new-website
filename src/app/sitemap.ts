@@ -9,13 +9,15 @@ import { allStaff } from "@/content/staff";
 import { asset } from "@/lib/utils";
 import { counselling, graduation } from "@/content/audiences";
 import { qualityAssurance } from "@/content/people";
+import { calendarTerms } from "@/content/calendar";
 
 const pages = [
   "",
   "/programmes",
   "/programmes/compare",
   "/admissions",
-  "/academic-calendar",
+  // Listed only once the official calendar is in the admin.
+  ...(calendarTerms.length ? ["/academic-calendar"] : []),
   "/admissions/track",
   "/intake",
   "/request-information",

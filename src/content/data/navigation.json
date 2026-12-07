@@ -168,7 +168,7 @@
       ],
       "feature": {
         "title": "January 2027 intake",
-        "text": "Applications close 18 December 2026.",
+        "text": "Applications are open now. Apply today.",
         "href": "/intake",
         "image": "/images/kcu-2026/graduates-best-of-best.webp"
       }
@@ -277,10 +277,6 @@
               "href": "/events"
             },
             {
-              "label": "Academic calendar",
-              "href": "/academic-calendar"
-            },
-            {
               "label": "Press & media",
               "href": "/press"
             }
@@ -330,24 +326,12 @@
           "title": "Information for",
           "links": [
             {
-              "label": "Employers & partners",
-              "href": "/employers"
-            },
-            {
-              "label": "Media",
-              "href": "/press"
-            },
-            {
-              "label": "Suppliers & tenders",
-              "href": "/suppliers"
-            },
-            {
-              "label": "Job applicants",
-              "href": "/careers"
-            },
-            {
               "label": "Alumni",
               "href": "/alumni"
+            },
+            {
+              "label": "Careers",
+              "href": "/careers"
             },
             {
               "label": "Staff directory",
@@ -459,10 +443,6 @@
         {
           "label": "Current students",
           "href": "/students"
-        },
-        {
-          "label": "Academic calendar",
-          "href": "/academic-calendar"
         },
         {
           "label": "Library",

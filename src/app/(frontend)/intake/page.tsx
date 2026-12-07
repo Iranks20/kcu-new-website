@@ -15,7 +15,7 @@ import { asset, formatDate } from "@/lib/utils";
 
 export const metadata = pageMeta({
   title: `${campaign.name}: Applications Open`,
-  description: `Apply to King Ceasor University for the ${campaign.name}. Applications close ${formatDate(campaign.closes)}; classes start ${formatDate(campaign.starts)}.`,
+  description: `Apply to King Ceasor University for the ${campaign.name}.${campaign.closes ? ` Applications close ${formatDate(campaign.closes)}.` : " Applications are open now."}${campaign.starts ? ` Classes start ${formatDate(campaign.starts)}.` : ""}`,
   path: "/intake",
   image: "/images/intake-2027/photo-business-students.webp",
 });
@@ -30,10 +30,22 @@ export default function IntakePage() {
             <p className="eyebrow">Admissions now open</p>
             <h1 className="mt-4 text-4xl sm:text-5xl">{campaign.name}</h1>
             <p className="mt-5 text-lg text-slate-600">
-              Applications close on <strong className="text-ink">{formatDate(campaign.closes)}</strong> and classes begin on{" "}
-              <strong className="text-ink">{formatDate(campaign.starts)}</strong>. Apply online in about 15 minutes.
+              {campaign.closes ? (
+                <>
+                  Applications close on <strong className="text-ink">{formatDate(campaign.closes)}</strong>
+                  {campaign.starts && (
+                    <>
+                      {" "}and classes begin on <strong className="text-ink">{formatDate(campaign.starts)}</strong>
+                    </>
+                  )}
+                  .{" "}
+                </>
+              ) : (
+                <>Applications are open now. Choose from Day, Evening and Weekend study options. </>
+              )}
+              Apply online in about 15 minutes.
             </p>
-            <Countdown deadline={campaign.closes} className="mt-8" />
+            {campaign.closes && <Countdown deadline={campaign.closes} className="mt-8" />}
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={site.applyUrl} variant="gold" size="lg">Apply now</Button>
               <AskAssistantButton question="Help me apply" size="lg">Help me apply</AskAssistantButton>
@@ -80,8 +92,7 @@ export default function IntakePage() {
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow mb-3">How to apply</p>
-            <h2 className="text-3xl sm:text-4xl">Six steps to January</h2>
-            <p className="mt-4 text-lg text-slate-600">Most applicants receive their admission letter within two weeks.</p>
+            <h2 className="text-3xl sm:text-4xl">Six steps to joining KCU</h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/admissions#requirements" variant="outline" icon={false}>Entry requirements</Button>
               <Button href="/admissions#fees" variant="outline" icon={false}>Fees</Button>
@@ -129,7 +140,7 @@ export default function IntakePage() {
           ))}
         </ul>
       </Section>
-      <CtaBand title={`Apply for the ${campaign.name}`} text={`Applications close on ${formatDate(campaign.closes)}. It takes about 15 minutes online.`} />
+      <CtaBand title={`Apply for the ${campaign.name}`} text={`${campaign.closes ? `Applications close on ${formatDate(campaign.closes)}.` : "Applications are open now."} It takes about 15 minutes online.`} />
     </>
   );
 }

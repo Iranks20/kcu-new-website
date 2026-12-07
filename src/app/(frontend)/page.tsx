@@ -64,9 +64,9 @@ export default function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href={site.applyUrl} variant="gold" size="lg">Apply now</Button>
-              <Button href="/intake" variant="ghost-light" size="lg">January 2027 intake</Button>
+              <Button href="/intake" variant="ghost-light" size="lg">{openIntake.name}</Button>
             </div>
-            <p className="mt-6 text-sm text-white/85">Applications close on {openIntake.closes}.</p>
+            {openIntake.closes && <p className="mt-6 text-sm text-white/85">Applications close on {openIntake.closes}.</p>}
           </div>
         </div>
       </section>

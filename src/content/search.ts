@@ -37,7 +37,7 @@ const pages: SearchItem[] = [
   { kind: "Page", title: "Virtual campus tour", meta: "Walk through ten campus stops online", href: "/visit/virtual-tour", keywords: "virtual tour 360 campus photos facilities" },
   { kind: "Page", title: "Press & media", meta: "Media contacts, fact sheet and logos", href: "/press", keywords: "press media journalist logo brand newsletter" },
   { kind: "Page", title: "Fees calculator", meta: "Estimate the total cost of your programme", href: "/admissions#calculator", keywords: "cost estimate budget" },
-  { kind: "Page", title: "Scholarships & funding", meta: "Merit awards, HESFB loans and instalments", href: "/scholarships", keywords: "scholarship bursary hesfb loan sponsor award discount" },
+  { kind: "Page", title: "Scholarships & funding", meta: "HESFB student loans and funding support", href: "/scholarships", keywords: "scholarship bursary hesfb loan sponsor award discount" },
   { kind: "Page", title: "Postgraduate study", meta: "Master's programmes in development", href: "/postgraduate", keywords: "masters mba msc llm mph postgraduate diploma" },
   { kind: "Page", title: "Student stories", meta: "Life at KCU in students' words", href: "/stories", keywords: "testimonial experience day in the life" },
   { kind: "Page", title: "Alumni", meta: "Join the KCU alumni network", href: "/alumni", keywords: "graduates network reunion" },

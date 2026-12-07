@@ -150,6 +150,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -183,6 +184,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -264,6 +266,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -293,6 +296,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -322,6 +326,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -350,6 +355,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -429,6 +435,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [
@@ -457,6 +464,7 @@
       },
       "modes": [
         "Day",
+        "Evening",
         "Weekend"
       ],
       "intakes": [

@@ -2203,6 +2203,7 @@
       "date": "2026-06-10",
       "category": "Partnerships",
       "excerpt": "KCU and Tecnovia Uganda Branch signed an MoU to expand industrial training, internships, site-based learning and employment pathways for students.",
+      "image": "/cms-media/news-tecnovia-partnership.webp",
       "imageAlt": "KCU Signs Strategic Partnership with Tecnovia to Enhance Student Skills and Employment Opportunities",
       "body": [
         "King Ceasor University has entered a strategic partnership with Tecnovia Sociedade de Empreitadas, S.A., Uganda Branch through a new Memorandum of Understanding.",
@@ -2219,6 +2220,7 @@
       "date": "2026-06-10",
       "category": "Partnerships",
       "excerpt": "The Department of Law partnered with Praxis Conflict Centre to strengthen ADR education, mentorship, internships, professional training and research.",
+      "image": "/cms-media/news-law-praxis-mou.webp",
       "imageAlt": "Department of Law Signs Memorandum of Understanding with Praxis Conflict Centre",
       "body": [
         "The KCU Department of Law signed a Memorandum of Understanding with Praxis Conflict Centre, a specialist institution in Alternative Dispute Resolution.",
@@ -2235,6 +2237,7 @@
       "date": "2026-06-01",
       "category": "Student Life",
       "excerpt": "KCU Law students and their coach presented awards, certificates and books won at regional moot court and legal debate competitions.",
+      "image": "/cms-media/news-law-moot-debate-honours.webp",
       "imageAlt": "Law Students Honoured for Outstanding Performance in Regional Moot & Debate Competitions",
       "body": [
         "KCU Law students and their coach paid a courtesy visit to the Vice Chancellor to present awards, certificates and books earned from regional legal competitions.",
@@ -2251,6 +2254,7 @@
       "date": "2026-05-26",
       "category": "Events",
       "excerpt": "The university hosted an international law public lecture for law students, practitioners and human rights advocates.",
+      "image": "/cms-media/news-universal-jurisdiction-lecture.webp",
       "imageAlt": "KCU Hosts Public Lecture on Universal Jurisdiction and Transnational Litigation",
       "body": [
         "King Ceasor University hosted a public lecture on Universal Jurisdiction and Transnational Litigation, bringing together law students, legal practitioners and human rights advocates.",
@@ -2267,6 +2271,7 @@
       "date": "2026-05-25",
       "category": "Student Financing",
       "excerpt": "Prospective and continuing students were invited to apply for higher education student loans through the Ministry of Education and Sports and HESFB.",
+      "image": "/cms-media/news-student-loan-call-2026-27.webp",
       "imageAlt": "Call for Student Loan Applications for the Academic Year 2026/27",
       "body": [
         "King Ceasor University informed prospective and continuing students that the Ministry of Education and Sports, through the Higher Education Students Financing Board, announced applications for the Students' Loan Scheme for the 2026/2027 academic year.",
@@ -2283,6 +2288,7 @@
       "date": "2026-05-25",
       "category": "International",
       "excerpt": "Staff from the School of Law and Management Sciences took part in an Erasmus teaching mobility exchange at Powislanski University in Poland.",
+      "image": "/cms-media/news-erasmus-exchange.webp",
       "imageAlt": "KCU Participates in the Erasmus Exchange Programme",
       "body": [
         "Staff from the School of Law and Management Sciences, Department of Management Sciences, participated in the Erasmus Teaching Staff Mobility Exchange Programme at Powislanski University from 20 to 24 May 2026.",
@@ -2299,6 +2305,7 @@
       "date": "2026-05-20",
       "category": "Student Financing",
       "excerpt": "KCU signed an MoU with the Higher Education Students' Financing Board to improve access to affordable education financing.",
+      "image": "/cms-media/news-hesfb-mou.webp",
       "imageAlt": "King Ceasor University Signs MOU with HESFB to Expand Access to Student Financing",
       "body": [
         "King Ceasor University signed a Memorandum of Understanding with the Higher Education Students' Financing Board to expand access to affordable higher education financing.",
@@ -2315,6 +2322,7 @@
       "date": "2026-05-20",
       "category": "Student Life",
       "excerpt": "The university held the swearing-in ceremony for newly elected guild leaders and launched the Guild Chronicles Magazine.",
+      "image": "/cms-media/news-guild-swearing-in.webp",
       "imageAlt": "Guild Leadership Swearing-In Ceremony Held at King Ceasor University",
       "body": [
         "King Ceasor University held the swearing-in ceremony for newly elected guild leaders on 15 May 2026 at the KCU Rooftop.",
@@ -2331,6 +2339,7 @@
       "date": "2026-05-14",
       "category": "Research",
       "excerpt": "The Department of Petroleum Geoscience showcased Aqua Clean at Makerere University during the 3rd Oil & Gas Skills Expo 2026.",
+      "image": "/cms-media/news-aqua-clean-oil-gas-expo.webp",
       "imageAlt": "KCU Showcases \"Aqua Clean\" Innovation at the 3rd Oil & Gas Skills Expo 2026",
       "body": [
         "The Department of Petroleum Geoscience at King Ceasor University participated in Day One of the 3rd Oil & Gas Skills Expo 2026 at Makerere University.",
@@ -2347,7 +2356,14 @@
       "date": "2026-05-10",
       "category": "Community",
       "excerpt": "The School of Law and Management Sciences carried out outreach at Kigo Prisons, supporting inmate welfare, legal awareness and community partnership.",
+      "image": "/cms-media/news-kigo-prisons-outreach.webp",
       "imageAlt": "KCU Conducts Community Outreach at Kigo Prisons",
+      "gallery": [
+        {
+          "src": "/cms-media/news-kigo-prisons-tree-planting.webp",
+          "alt": "Planting a tree with prison officers during the Kigo Prisons outreach"
+        }
+      ],
       "body": [
         "The KCU School of Law and Management Sciences carried out a community outreach initiative at Kigo Prisons to support inmate welfare, promote legal awareness and strengthen community partnerships.",
         "During the outreach, the university donated essential items to both the male and female prison sections, reflecting KCU's commitment to service and social responsibility.",
@@ -2363,6 +2379,7 @@
       "date": "2026-05-05",
       "category": "Energy",
       "excerpt": "The Petroleum Geoscience Department met the Minister of Energy and Mineral Development to discuss Uganda's oil, gas and mining sectors.",
+      "image": "/cms-media/news-minister-energy-geoscience.webp",
       "imageAlt": "Minister of Energy Hosts KCU Geoscience Department",
       "body": [
         "The Petroleum Geoscience Department paid a courtesy call to the Minister of Energy and Mineral Development, Ruth Nankabirwa, to discuss Uganda's oil, gas and mining sectors.",
@@ -2379,6 +2396,7 @@
       "date": "2026-04-28",
       "category": "Student Life",
       "excerpt": "The KCU-CMF Chapter brought together students from several universities for a worship experience at the university rooftop.",
+      "image": "/cms-media/news-cmf-inter-university-worship.webp",
       "imageAlt": "KCU-CMF Chapter Hosts Inter-University Worship Experience",
       "body": [
         "The KCU-CMF Chapter hosted an Inter-University Worship Experience on Saturday, 25 April 2026, at the university rooftop.",

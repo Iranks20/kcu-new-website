@@ -304,8 +304,8 @@ export const IntakeCampaign: GlobalConfig = {
     {
       type: "row",
       fields: [
-        { name: "closes", label: "Applications close", type: "date", required: true, admin: { date: { pickerAppearance: "dayOnly" } } },
-        { name: "starts", label: "Classes start", type: "date", required: true, admin: { date: { pickerAppearance: "dayOnly" } } },
+        { name: "closes", label: "Applications close", type: "date", admin: { date: { pickerAppearance: "dayOnly" }, description: "Leave empty until confirmed: the site then says applications are open, with no countdown." } },
+        { name: "starts", label: "Classes start", type: "date", admin: { date: { pickerAppearance: "dayOnly" }, description: "Leave empty until confirmed." } },
       ],
     },
     {

@@ -6,6 +6,7 @@ import { Credentials } from "@/components/credentials";
 import { FeesCalculator } from "@/components/fees-calculator";
 import { entryRequirements, levelLabels, programmes, type Level } from "@/content/programmes";
 import { schools } from "@/content/schools";
+import { calendarTerms } from "@/content/calendar";
 import { admissionFaqs, applicationSteps, feesInfo, funding, intakes, requiredDocuments } from "@/content/university";
 import { site } from "@/content/site";
 import { CurrencyToggle, FeeAmount } from "@/components/fee-amount";
@@ -30,6 +31,16 @@ const quickLinks = [
   { label: "FAQs", href: "#faqs" },
 ];
 
+/** The dates set for an intake in the admin; "To be announced" until the Academic Registrar confirms them. */
+function intakeDates(intake: (typeof intakes)[number]) {
+  const rows = [
+    ["Applications open", intake.opens],
+    ["Applications close", intake.closes],
+    ["Classes begin", intake.starts],
+  ].filter(([, v]) => v);
+  return rows.length ? rows : [["Dates", "To be announced"]];
+}
+
 export default function AdmissionsPage() {
   return (
     <>
@@ -37,7 +48,7 @@ export default function AdmissionsPage() {
         crumbs={[{ label: "Admissions" }]}
         eyebrow={`${site.currentIntake.name} · ${site.currentIntake.status}`}
         title="Your journey to KCU starts here"
-        intro="Everything you need to apply: requirements, fees, funding and key dates. Most applicants hear back within two weeks."
+        intro="Everything you need to apply: requirements, fees, funding and key dates."
         image="/images/home/campus-welcome.webp"
       >
         <Button href={site.applyUrl} variant="gold" size="lg">Apply online</Button>
@@ -108,7 +119,7 @@ export default function AdmissionsPage() {
 
       {/* Intakes */}
       <Section id="intakes">
-        <SectionHeading eyebrow="Intakes & key dates" title="When you can start" intro="We admit students three times a year. Dates are indicative and confirmed by the Academic Registrar." action={<Link href="/academic-calendar" className="font-semibold text-ink underline-offset-4 hover:underline">Full academic calendar →</Link>} />
+        <SectionHeading eyebrow="Intakes & key dates" title="When you can start" intro="Dates for each intake are confirmed by the Office of the Academic Registrar and published here." action={calendarTerms.length > 0 ? <Link href="/academic-calendar" className="font-semibold text-ink underline-offset-4 hover:underline">Full academic calendar →</Link> : undefined} />
         <div className="grid gap-5 lg:grid-cols-3">
           {intakes.map((intake, i) => (
             <div key={intake.name} className={i === 0 ? "rounded-2xl bg-brand-50 ring-1 ring-brand-100 p-6 text-ink shadow-lift sm:p-8" : "rounded-2xl border border-slate-200 p-6 sm:p-8"}>
@@ -118,11 +129,7 @@ export default function AdmissionsPage() {
               </div>
               <h3 className={i === 0 ? "mt-5 text-xl text-ink" : "mt-5 text-xl"}>{intake.name}</h3>
               <dl className="mt-5 space-y-2.5 text-[0.9375rem]">
-                {[
-                  ["Applications open", intake.opens],
-                  ["Applications close", intake.closes],
-                  ["Classes begin", intake.starts],
-                ].map(([k, v]) => (
+                {intakeDates(intake).map(([k, v]) => (
                   <div key={k} className="flex justify-between gap-4">
                     <dt className={i === 0 ? "text-slate-600" : "text-slate-500"}>{k}</dt>
                     <dd className="font-semibold">{v}</dd>

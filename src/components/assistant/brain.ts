@@ -5,6 +5,7 @@
 
 import { entryRequirements, levelLabels, programmes, type Level, type Programme } from "@/content/programmes";
 import { schools } from "@/content/schools";
+import { calendarTerms } from "@/content/calendar";
 import { scholarships } from "@/content/opportunities";
 import { events } from "@/content/events";
 import { accommodation } from "@/content/campus";
@@ -147,7 +148,7 @@ function flowReply(flow: Flow): Reply {
     case "documents": {
       const p = programmes.find((x) => x.slug === flow.programme)!;
       return {
-        text: `You're ready to apply. Here's your checklist for the **${p.title}**, ${openIntake.name} (closes ${openIntake.closes}):\n${requiredDocuments.map((d) => `- ${d}`).join("\n")}\n\nTuition is **${p.fees.local}** ${per(p)}. Create an account on the portal, upload your documents and pay the application fee. Most applicants hear back within two weeks.`,
+        text: `You're ready to apply. Here's your checklist for the **${p.title}**, ${openIntake.name}${openIntake.closes ? ` (closes ${openIntake.closes})` : ""}:\n${requiredDocuments.map((d) => `- ${d}`).join("\n")}\n\nTuition is **${p.fees.local}** ${per(p)}. Create an account on the portal, upload your documents and pay the application fee.`,
         links: [
           { label: "Open the application portal", href: site.applyUrl },
           { label: "Send my choice to admissions on WhatsApp", href: whatsappLink(`Hello KCU, I'm applying for the ${p.title} (${openIntake.name}). Could you help me with my application?`) },
@@ -260,8 +261,8 @@ export function respond(input: string, flow: Flow | null, ctx: Context): { reply
 
   if (has(q, /\b(intake|deadline|when|close|closing|start date|begin|next semester|open)\b/) && !has(q, /\b(open day|office hours)\b/))
     return reply({
-      text: `Upcoming intakes:\n${intakes.map((i) => `- **${i.name}**: ${i.status.toLowerCase()}, applications close ${i.closes}, classes start ${i.starts}`).join("\n")}`,
-      links: [{ label: "Intakes & key dates", href: "/admissions#intakes" }, { label: "Academic calendar", href: "/academic-calendar" }],
+      text: `Upcoming intakes:\n${intakes.map((i) => `- **${i.name}**: ${[i.status.toLowerCase(), i.closes && `applications close ${i.closes}`, i.starts && `classes start ${i.starts}`].filter(Boolean).join(", ")}`).join("\n")}`,
+      links: [{ label: "Intakes & key dates", href: "/admissions#intakes" }, ...(calendarTerms.length ? [{ label: "Academic calendar", href: "/academic-calendar" }] : [])],
       chips: ["Help me apply", "Required documents"],
     });
 
@@ -315,7 +316,11 @@ export function respond(input: string, flow: Flow | null, ctx: Context): { reply
   }
 
   if (has(q, /\b(calendar|semester|exam|exams|holiday|holidays|term dates|recess|orientation)\b/))
-    return reply({ text: "The academic calendar lists semester dates, registration deadlines, exams, holidays and graduation.", links: [{ label: "Academic calendar", href: "/academic-calendar" }] });
+    return reply(
+      calendarTerms.length
+        ? { text: "The academic calendar lists semester dates, registration deadlines, exams, holidays and graduation.", links: [{ label: "Academic calendar", href: "/academic-calendar" }] }
+        : { text: `The official academic calendar is being finalised by the Office of the Academic Registrar. For dates you need now, email ${site.contact.email2} or call ${site.contact.phone}.` },
+    );
 
   if (has(q, /\b(event|events|happening|lecture|graduation)\b/)) {
     const upcoming = events.slice(0, 3);

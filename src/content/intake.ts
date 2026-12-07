@@ -8,9 +8,9 @@ import { intakes } from "./university";
 
 export const campaign = {
   name: data.campaign.name,
-  /** ISO dates, used for the countdown and the announcement bar. */
-  closes: data.campaign.closes,
-  starts: data.campaign.starts,
+  /** ISO dates, used for the countdown and the announcement bar. Empty until Admissions confirms them in the admin. */
+  closes: data.campaign.closes || "",
+  starts: data.campaign.starts || "",
   intake: intakes[0],
 };
 

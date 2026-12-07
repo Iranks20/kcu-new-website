@@ -9,15 +9,15 @@
       "label": "Graduation ceremonies held"
     },
     {
-      "value": "87%",
-      "label": "In work or further study within a year*"
+      "value": "396",
+      "label": "Graduates at the 6th ceremony, July 2026"
     },
     {
-      "value": "100%",
-      "label": "Health students placed in hospitals during training*"
+      "value": "175",
+      "label": "New medical doctors in July 2026"
     }
   ],
-  "outcomesNote": "*Indicative figures from graduate feedback. Final results of the 2026 graduate tracer study will be published here.",
+  "outcomesNote": "",
   "destinations": [
     {
       "school": "Medicine, Health & Life Sciences",

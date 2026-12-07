@@ -13,10 +13,10 @@ export const metadata = pageMeta({
 // PLACEHOLDER: stage names and timings to be confirmed with the Admissions Office; live status comes with the backend.
 const stages = [
   { title: "Submitted", text: "Your form and documents have reached the Admissions Office. You receive a confirmation email." },
-  { title: "Application fee confirmed", text: "Your payment has been matched to your application, usually within two working days." },
+  { title: "Application fee confirmed", text: "Your payment has been matched to your application." },
   { title: "Under review", text: "Your school checks your results against the entry requirements. Foreign results may need NCHE equation." },
-  { title: "Decision", text: "Successful applicants receive an admission letter by email, usually within two weeks of a complete application." },
-  { title: "Accept and register", text: "Pay your first instalment, then register on the Academia portal and join orientation week." },
+  { title: "Decision", text: "Successful applicants receive an admission letter." },
+  { title: "Accept and register", text: "Pay your fees, then register on the Academia portal and join orientation." },
 ];
 
 export default function TrackPage() {
@@ -43,7 +43,7 @@ export default function TrackPage() {
               <div className="mt-6 border-t border-slate-100 pt-5 text-sm text-slate-600">
                 <p className="font-semibold text-ink">Haven&apos;t heard back?</p>
                 <p className="mt-1">
-                  If it has been more than two weeks, message admissions with your application number on{" "}
+                  If you haven&apos;t heard back, message admissions with your application number on{" "}
                   <a href={whatsappLink("Hello KCU, I would like an update on my application. My application number is:")} target="_blank" rel="noopener noreferrer" className="font-semibold text-ink underline underline-offset-4">WhatsApp</a>{" "}
                   or email <a href={`mailto:${site.contact.admissionsEmail}`} className="font-semibold text-ink underline underline-offset-4">{site.contact.admissionsEmail}</a>.
                 </p>

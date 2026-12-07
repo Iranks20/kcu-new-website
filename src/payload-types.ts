@@ -1874,8 +1874,8 @@ export interface IntakeCampaign {
    * e.g. January 2027 Intake
    */
   name: string;
-  closes: string;
-  starts: string;
+  closes?: string | null;
+  starts?: string | null;
   featured?:
     | {
         programme: number | Programme;

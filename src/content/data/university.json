@@ -90,23 +90,16 @@
     {
       "name": "January 2027 Intake",
       "status": "Open",
-      "opens": "1 September 2026",
-      "closes": "18 December 2026",
-      "starts": "11 January 2027"
-    },
-    {
-      "name": "May 2027 Intake (selected programmes)",
-      "status": "Opening soon",
-      "opens": "1 February 2027",
-      "closes": "17 April 2027",
-      "starts": "10 May 2027"
+      "opens": "",
+      "closes": "",
+      "starts": ""
     },
     {
       "name": "August 2027 Intake",
-      "status": "Opening soon",
-      "opens": "1 March 2027",
-      "closes": "16 July 2027",
-      "starts": "9 August 2027"
+      "status": "Dates to be announced",
+      "opens": "",
+      "closes": "",
+      "starts": ""
     }
   ],
   "applicationSteps": [
@@ -116,7 +109,7 @@
     },
     {
       "title": "Prepare your documents",
-      "text": "Scan your academic certificates and transcripts, national ID or passport, and a passport photo."
+      "text": "Have copies of your academic documents, National ID and birth certificate ready to upload."
     },
     {
       "title": "Apply online",
@@ -124,15 +117,15 @@
     },
     {
       "title": "Pay the application fee",
-      "text": "Pay the non-refundable application fee using the payment options shown on the portal."
+      "text": "Pay the application fee of UGX 100,000 as shown on the application portal."
     },
     {
       "title": "Receive your offer",
-      "text": "Successful applicants receive an admission letter by email, usually within two weeks."
+      "text": "Successful applicants receive an admission letter."
     },
     {
       "title": "Register and join us",
-      "text": "Pay your fees, register on the Academia portal and attend orientation week."
+      "text": "Pay your fees, register on the Academia portal and attend orientation."
     }
   ],
   "requiredDocuments": [
@@ -147,15 +140,15 @@
   "admissionFaqs": [
     {
       "q": "When can I apply?",
-      "a": "KCU admits students in January and August, with selected programmes in May. Applications for the January 2027 intake are open now."
+      "a": "Applications for the January 2027 intake are open now. KCU also admits students in August; dates for the August 2027 intake will be announced on this page."
     },
     {
       "q": "How much is the application fee?",
-      "a": "The application fee is shown on the online application portal and can be paid by mobile money or bank. It is non-refundable."
+      "a": "The application fee is UGX 100,000. Pay it as shown on the online application portal at apply.kcu.ac.ug."
     },
     {
       "q": "Can I study while working?",
-      "a": "Yes. Many degree and diploma programmes offer weekend classes, and professional certificates run in flexible formats."
+      "a": "Yes. KCU offers Day, Evening and Weekend study options, so you can study while working. Specific schedules vary by programme."
     },
     {
       "q": "Do you accept international students?",
@@ -175,18 +168,6 @@
       "title": "HESFB Student Loans",
       "text": "Government-backed loans for eligible Ugandan students through KCU's MoU with the Higher Education Students' Financing Board.",
       "href": "https://www.hesfb.go.ug/"
-    },
-    {
-      "title": "Instalment payments",
-      "text": "Pay tuition in agreed instalments each semester. Speak to the Finance Office for a payment plan."
-    },
-    {
-      "title": "Merit awards",
-      "text": "Partial tuition awards for top-performing applicants and continuing students, reviewed each academic year."
-    },
-    {
-      "title": "Sponsorship & employer support",
-      "text": "Many students are sponsored by employers, families or organisations. We provide sponsor letters on request."
     }
   ],
   "newsletters": [

@@ -518,7 +518,8 @@ async function main() {
 
   await g("academic-calendar", {
     academicYear: calendar.academicYear,
-    terms: calendar.calendarTerms.map((t) => ({
+    // Typed loosely: the snapshot has no terms while the official calendar is awaited.
+    terms: (calendar.calendarTerms as any[]).map((t) => ({
       name: t.name,
       summary: t.summary,
       items: t.items.map((i: any) => ({ title: i.title, start: toDateValue(i.start), end: i.end ? toDateValue(i.end) : undefined, kind: i.kind })),

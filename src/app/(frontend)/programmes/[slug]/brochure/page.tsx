@@ -98,11 +98,11 @@ export default async function BrochurePage({ params }: PageProps<"/programmes/[s
             <h2 className="text-lg">Fees</h2>
             <p className="mt-1 text-[0.9375rem] text-slate-700">East Africa: <strong>{p.fees.local}</strong> per {p.fees.per}</p>
             <p className="text-[0.9375rem] text-slate-700">International: <strong>{p.fees.international}</strong> per {p.fees.per}</p>
-            <p className="mt-1 text-sm text-slate-500">Instalments and HESFB loans available.</p>
+            <p className="mt-1 text-sm text-slate-500">HESFB student loans available for eligible students.</p>
           </div>
           <div>
             <h2 className="text-lg">Next intake</h2>
-            <p className="mt-1 text-[0.9375rem] text-slate-700">{intakes[0].name}: apply by <strong>{intakes[0].closes}</strong></p>
+            <p className="mt-1 text-[0.9375rem] text-slate-700">{intakes[0].name}{intakes[0].closes ? <>: apply by <strong>{intakes[0].closes}</strong></> : <>: applications open now</>}</p>
             <p className="text-[0.9375rem] text-slate-700">Apply online: <strong>{site.applyUrl.replace("https://", "").replace(/\/$/, "")}</strong></p>
           </div>
         </section>

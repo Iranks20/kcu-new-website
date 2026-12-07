@@ -96,7 +96,7 @@ export function FeesCalculator({ programmes, schools }: { programmes: Option[]; 
           </div>
         </fieldset>
         <p className="mt-5 text-sm text-slate-500">
-          Tuition only. Functional fees, accommodation and living costs are extra. HESFB loans and instalment plans can spread the cost.
+          Tuition only. Functional fees, accommodation and living costs are extra. Eligible students can apply for HESFB student loans.
         </p>
       </div>
 

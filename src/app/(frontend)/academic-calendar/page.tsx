@@ -41,12 +41,21 @@ export default function AcademicCalendarPage() {
         title="Academic calendar"
         intro="Semester dates, registration deadlines, examinations, public holidays and graduation, all in one place. Add any date to your phone's calendar."
       >
-        <DownloadCalendar entries={all.map(toEntry)} filename={`kcu-academic-calendar-${academicYear.replace("/", "-")}.ics`} label="Add the whole year to my calendar" />
+        {all.length > 0 && <DownloadCalendar entries={all.map(toEntry)} filename={`kcu-academic-calendar-${academicYear.replace("/", "-")}.ics`} label="Add the whole year to my calendar" />}
       </PageHero>
 
       <Section className="!pt-12">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="space-y-12 lg:col-span-8">
+            {calendarTerms.length === 0 && (
+              <div className="rounded-2xl border border-slate-200 p-6 sm:p-8">
+                <h2 className="text-2xl">The {academicYear} calendar is being finalised</h2>
+                <p className="mt-3 text-slate-600">
+                  The official academic calendar will be published here once it is approved by the Office of the Academic Registrar. For dates you need now, contact the Registrar at{" "}
+                  <a href={`mailto:${site.contact.email2}`} className="font-semibold text-ink underline underline-offset-4">{site.contact.email2}</a> or call {site.contact.phone}.
+                </p>
+              </div>
+            )}
             {calendarTerms.map((term) => (
               <section key={term.name} aria-labelledby={`term-${term.name}`}>
                 <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-slate-200 pb-3">
@@ -67,7 +76,7 @@ export default function AcademicCalendarPage() {
                 </ol>
               </section>
             ))}
-            <p className="text-sm text-slate-500">Dates are confirmed by the Office of the Academic Registrar and may change. Eid public holidays are announced by the Government closer to the date.</p>
+            {all.length > 0 && <p className="text-sm text-slate-500">Dates are confirmed by the Office of the Academic Registrar and may change. Eid public holidays are announced by the Government closer to the date.</p>}
           </div>
 
           <aside className="lg:col-span-4">
@@ -81,7 +90,7 @@ export default function AcademicCalendarPage() {
                   {intakes.map((i) => (
                     <li key={i.name} className="border-b border-brand-100 pb-4 last:border-0 last:pb-0">
                       <p className="font-semibold">{i.name}</p>
-                      <p className="mt-1 text-sm text-slate-600">Applications close {i.closes} · Starts {i.starts}</p>
+                      <p className="mt-1 text-sm text-slate-600">{[i.closes && `Applications close ${i.closes}`, i.starts && `Starts ${i.starts}`].filter(Boolean).join(" · ") || i.status}</p>
                     </li>
                   ))}
                 </ul>

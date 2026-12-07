@@ -178,7 +178,7 @@ export default async function ProgrammePage({ params }: PageProps<"/programmes/[
                   <dd className="heading whitespace-nowrap text-xl text-ink">{programme.fees.international}</dd>
                 </div>
               </dl>
-              <p className="mt-4 text-sm text-slate-600">Per {programme.fees.per}. Instalment plans and HESFB student loans available.</p>
+              <p className="mt-4 text-sm text-slate-600">Per {programme.fees.per}. HESFB student loans available for eligible students.</p>
               <div className="mt-6 grid gap-3">
                 <Button href={site.applyUrl} variant="gold" className="w-full">Start your application</Button>
                 <Link href="/admissions#fees" className="text-center text-sm font-semibold text-slate-600 hover:text-ink">See full fees & funding</Link>

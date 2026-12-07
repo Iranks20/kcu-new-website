@@ -10,8 +10,11 @@ import { programmes } from "@/content/programmes";
 export const metadata: Metadata = {
   alternates: { canonical: "/scholarships", types: feedAlternate },
   title: "Scholarships & Funding",
-  description: "Scholarships, merit awards, HESFB student loans and instalment plans at King Ceasor University.",
+  description: "HESFB student loans and funding support at King Ceasor University.",
 };
+
+// Awards KCU runs itself (applied for with the form below); external schemes such as HESFB link to their own site.
+const awards = scholarships.filter((s) => !s.href);
 
 export default function ScholarshipsPage() {
   return (
@@ -19,7 +22,7 @@ export default function ScholarshipsPage() {
       <PageHero crumbs={[{ label: "Admissions", href: "/admissions" }, { label: "Scholarships & funding" }]}
         eyebrow="Scholarships & funding"
         title="Talent shouldn't depend on money"
-        intro="Merit awards, sports and leadership scholarships, government-backed loans and flexible payment plans help you fund your KCU degree."
+        intro="Government-backed student loans and other support to help you fund your studies at KCU."
         image="/images/kcu-2026/graduates-library-awards.webp"
       />
 
@@ -58,6 +61,7 @@ export default function ScholarshipsPage() {
         </div>
       </Section>
 
+      {awards.length > 0 && (
       <Section tone="surface" id="apply">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -84,7 +88,7 @@ export default function ScholarshipsPage() {
                 { name: "name", label: "Full name", required: true, autoComplete: "name" },
                 { name: "email", label: "Email address", type: "email", required: true, autoComplete: "email" },
                 { name: "phone", label: "Phone number", type: "tel", required: true, autoComplete: "tel" },
-                { name: "award", label: "Award", type: "select", options: scholarships.filter((s) => !s.href).map((s) => s.title), required: true },
+                { name: "award", label: "Award", type: "select", options: awards.map((s) => s.title), required: true },
                 { name: "programme", label: "Programme", type: "select", options: programmes.filter((p) => p.level !== "certificate").map((p) => p.title), required: true, full: true },
                 { name: "statement", label: "Why should you receive this award?", type: "textarea", required: true },
               ]}
@@ -92,6 +96,7 @@ export default function ScholarshipsPage() {
           </div>
         </div>
       </Section>
+      )}
       <CtaBand />
     </>
   );
