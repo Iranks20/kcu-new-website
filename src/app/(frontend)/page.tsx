@@ -1,7 +1,7 @@
 import { feedAlternate } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button, Section, SectionHeading, TextLink } from "@/components/ui";
 import { EventCard, NewsCard } from "@/components/cards";
 import { Reveal } from "@/components/reveal";
@@ -42,35 +42,45 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero: one message over a silent aerial loop of the campus (poster first, video after load) */}
-      <section className="relative isolate overflow-hidden bg-slate-900">
+      {/* 1. Hero: full-screen campus film loop (aerials, library, labs) pinned under the header; the page below slides up over it (benchmark: arizona.edu) */}
+      {/* Fits the screen under the header so nothing is cut off while pinned. On very short screens (phones held sideways) it stops pinning and grows with its content. */}
+      <section className="sticky top-[4.5rem] z-0 isolate flex h-[calc(100svh-4.5rem)] flex-col overflow-hidden bg-slate-900 xl:top-20 xl:h-[calc(100svh-5rem)] [@media(max-height:540px)]:static [@media(max-height:540px)]:h-auto">
         <HeroVideo
-          poster="/media/video/hero/kcu-hero-v3-poster.webp"
-          alt="Aerial view of the King Ceasor University campus on Bunga Hill"
-          large={{ h264: "/media/video/hero/kcu-hero-v3-1920.mp4", av1: "/media/video/hero/kcu-hero-v3-1920-av1.mp4", width: 1920, height: 928 }}
-          medium={{ h264: "/media/video/hero/kcu-hero-v3-1280.mp4", av1: "/media/video/hero/kcu-hero-v3-1280-av1.mp4", width: 1280, height: 620 }}
-          portrait={{ h264: "/media/video/hero/kcu-hero-v3-portrait.mp4", av1: "/media/video/hero/kcu-hero-v3-portrait-av1.mp4", width: 696, height: 928 }}
+          poster="/media/video/hero/kcu-hero-v4-poster.webp"
+          alt="The King Ceasor University campus on Bunga Hill from the air, with its library and laboratories"
+          large={{ h264: "/media/video/hero/kcu-hero-v4-1920.mp4", av1: "/media/video/hero/kcu-hero-v4-1920-av1.mp4", width: 1920, height: 1080 }}
+          medium={{ h264: "/media/video/hero/kcu-hero-v4-1280.mp4", av1: "/media/video/hero/kcu-hero-v4-1280-av1.mp4", width: 1280, height: 720 }}
+          portrait={{ h264: "/media/video/hero/kcu-hero-v4-portrait.mp4", av1: "/media/video/hero/kcu-hero-v4-portrait-av1.mp4", width: 544, height: 960 }}
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/70 via-black/35 to-transparent" />
-        <div className="absolute inset-0 -z-10 bg-black/25 lg:hidden" />
-        <div className="container-x flex min-h-[30rem] items-center py-14 sm:min-h-[34rem] lg:min-h-[37rem]">
-          <div className="max-w-2xl animate-fade-up">
-            <p className="eyebrow text-gold-300">Admissions open · {openIntake.name}</p>
-            <h1 className="mt-5 text-[2.75rem] leading-[1.02] text-white sm:text-6xl lg:text-7xl">
-              Ignite your <mark className="mark-kcu">future.</mark>
+        <div className="absolute inset-0 -z-10 bg-black/45" />
+        {/* Extra shade behind the centred text so it stays readable over the bright, white lab shots. */}
+        <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_60%_45%_at_50%_48%,rgb(0_0_0/0.32),transparent)]" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
+        <div className="container-x flex flex-1 items-center justify-center pb-4 pt-8 text-center sm:pt-12 [@media(max-height:620px)]:pb-16 [@media(max-height:540px)]:py-12">
+          <div className="mx-auto max-w-4xl animate-fade-up">
+            <p className="eyebrow justify-center text-sm text-gold-300 sm:text-[0.9375rem]">Admissions open · {openIntake.name}</p>
+            <h1 className="mt-4 text-[2.75rem] leading-[1.05] lg:leading-[1.02] min-[400px]:text-5xl sm:mt-5 text-white drop-shadow-[0_2px_18px_rgb(0_0_0/0.35)] sm:text-7xl lg:text-8xl [@media(max-height:540px)]:!text-5xl">
+              Ignite your {/* When the heading wraps (phones, tablets) the gold block gets its own breathing room instead of touching the line above. */}
+              <mark className="mark-kcu mt-2.5 inline-block leading-[1.12] lg:mt-0">future.</mark>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-white/90 sm:text-xl">
-              A chartered university in Kampala, offering internationally recognised medicine and career-focused degrees in health, law, business, computing and energy.
+            <p className="mx-auto mt-5 max-w-2xl text-base text-white/90 sm:mt-7 sm:text-xl [@media(max-height:540px)]:!text-lg">
+              <span className="sm:hidden">A chartered university in Kampala for medicine, health, law, business, computing and energy.</span>
+              <span className="hidden sm:inline">A chartered university in Kampala, offering internationally recognised medicine and career-focused degrees in health, law, business, computing and energy.</span>
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button href={site.applyUrl} variant="gold" size="lg">Apply now</Button>
-              <Button href="/intake" variant="ghost-light" size="lg">{openIntake.name}</Button>
+            <div className="mt-7 flex flex-col items-center gap-2.5 sm:mt-10 sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+              <Button href={site.applyUrl} variant="gold" size="lg" className="max-sm:h-12 max-sm:w-full max-sm:max-w-[18rem]">Apply now</Button>
+              <Button href="/intake" variant="ghost-light" size="lg" className="max-sm:h-12 max-sm:w-full max-sm:max-w-[18rem]">{openIntake.name}</Button>
             </div>
-            {openIntake.closes && <p className="mt-6 text-sm text-white/85">Applications close on {openIntake.closes}.</p>}
+            {openIntake.closes && <p className="mt-5 text-sm text-white/85 sm:mt-6">Applications close on {openIntake.closes}.</p>}
           </div>
         </div>
+        <a href="#get-started" aria-label="Scroll to explore KCU" className="mx-auto mb-16 grid size-12 shrink-0 place-items-center rounded-full text-white/90 transition hover:text-white lg:mb-24 [@media(max-height:620px)]:hidden">
+          <ChevronDown className="size-9 animate-bounce motion-reduce:animate-none" aria-hidden />
+        </a>
       </section>
 
+      {/* Everything after the hero rides on one raised layer with rounded top corners, so it slides over the pinned hero. */}
+      <div id="get-started" className="relative z-10 overflow-clip rounded-t-[1.75rem] bg-white shadow-[0_-24px_48px_-16px_rgb(0_0_0/0.45)] sm:rounded-t-[3rem]">
       {/* 2. Action band: find a programme · proof · I am a… (benchmark: ASU) */}
       <ActionBand />
 
@@ -256,6 +266,7 @@ export default function HomePage() {
           </ul>
         </div>
       </Section>
+      </div>
     </>
   );
 }

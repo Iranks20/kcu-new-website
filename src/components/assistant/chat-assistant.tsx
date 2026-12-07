@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { ArrowRight, ArrowUpRight, MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
 import { whatsappLink } from "@/content/site";
@@ -28,6 +29,17 @@ export function ChatAssistant() {
   const nextId = useRef(1);
   const scroller = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
+  // On the homepage hero (phones and tablets) the launcher sits in the bottom corner, clear of the hero buttons; once the visitor scrolls it rises above the mobile Apply bar.
+  const onHome = usePathname() === "/";
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    if (!onHome) return;
+    const onScroll = () => setPastHero(window.scrollY > 320);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [onHome]);
+  const onHero = onHome && !pastHero && !open;
   const flowRef = useRef(flow);
   useEffect(() => {
     flowRef.current = flow;
@@ -96,7 +108,7 @@ export function ChatAssistant() {
   const lastBot = [...messages].reverse().find((m) => m.from === "bot");
 
   return (
-    <div className="pointer-events-none fixed bottom-24 right-4 z-50 print:hidden flex flex-col items-end gap-3 sm:right-6 lg:bottom-6">
+    <div className={cn("pointer-events-none fixed bottom-24 right-4 z-50 transition-[bottom] duration-300", onHero && "max-lg:bottom-4", "print:hidden flex flex-col items-end gap-3 sm:right-6 lg:bottom-6")}>
       {open && (
         <section
           role="dialog"
